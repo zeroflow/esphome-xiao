@@ -1,0 +1,13 @@
+# expect: valid
+# assert-present: mcp23017
+# assert-present: address: 0x20
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  i2c: !include ../../buses/i2c.yaml
+  ioexp: !include
+    file: ../../addons/io-expander.yaml
+    vars:
+      ioexp_address: "0x20"

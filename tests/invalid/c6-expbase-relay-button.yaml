@@ -1,0 +1,10 @@
+# expect: invalid
+# expect-error: multiple places
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include ../../addons/expansion-base.yaml
+  relay: !include ../../addons/relay.yaml
+  net: !include ../common/wifi.yaml

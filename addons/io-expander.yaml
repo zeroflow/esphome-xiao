@@ -1,0 +1,31 @@
+# addons/io-expander.yaml
+#
+# Seeed Studio IO Expander for XIAO (MCP23017) — stackable module.
+#
+# Configures: the MCP23017 (16 extra GPIOs) on the XIAO I2C bus.
+# Bus: USES xiao_i2c — import buses/i2c.yaml unless a carrier (e.g. Expansion Base)
+#   already owns it. Without a bus ESPHome reports "Component mcp23017 requires component i2c".
+# Exported ids:
+#   ioexp  mcp23017 hub — use its pins as `pin: {mcp23xxx: ioexp, number: 0, …}`
+# Vars:
+#   ioexp_address  "0x21" (default) or "0x20" with the J2 jumper
+# Optional solder jumpers (not configured): INTA -> D0, INTB -> D1, RST -> D6.
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - buses/i2c.yaml
+#         - addons/io-expander.yaml
+
+substitutions:
+  ioexp_address: "0x21"
+
+mcp23017:
+  - id: ioexp
+    i2c_id: xiao_i2c
+    address: ${ioexp_address}

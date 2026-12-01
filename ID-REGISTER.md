@@ -49,3 +49,9 @@ be unique across packages (design §6).
 | `cobdrv_light1` … `cobdrv_light4` | id (light) | `addons/cob-led-driver.yaml` | "COB 1" … "COB 4" |
 | `rs485_baud_rate` | substitution (var) | `addons/rs485.yaml` | default `"9600"` |
 | `rs485_uart` | id (uart) | `addons/rs485.yaml` | D4 TX / D5 RX |
+| `ioexp_address` | substitution (var) | `addons/io-expander.yaml` | default `"0x21"` |
+| `ioexp` | id (mcp23017) | `addons/io-expander.yaml` | uses `xiao_i2c` |
+| `relay_switch` | id (switch) | `addons/relay.yaml` | "Relay", D1 |
+| `rgbmtx_strip` | id (light) | `addons/rgb-matrix.yaml` | "RGB Matrix", D0, 60 LEDs |
+| `gps_uart` | id (uart) | `addons/l76k-gps.yaml` | D6 TX / D7 RX, 9600 |
+| `gps_gnss` | id (gps) | `addons/l76k-gps.yaml` | |

@@ -1,0 +1,17 @@
+# expect: valid
+# assert-present: mcp23017
+# assert-present: address: 0x21
+# assert-present: name: Relay
+# assert-absent: User Button
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+    vars:
+      expbase_button_enabled: "false"
+  ioexp: !include ../../addons/io-expander.yaml
+  relay: !include ../../addons/relay.yaml
+  net: !include ../common/wifi.yaml

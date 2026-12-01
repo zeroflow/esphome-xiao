@@ -67,7 +67,7 @@ that are not listed there.
 
 | Product | Scope | Package | Type | Status | Notes |
 |---|---|---|---|---|---|
-| L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | ⚪ | own UART D6/D7, `gps` |
+| L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | 🟡 | own UART D6/D7, `gps` |
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟡 | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
 | 24GHz mmWave Human Static Presence Module | later | – | stackable | – | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟡 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
@@ -77,10 +77,10 @@ that are not listed there.
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟡 | covered by the camera var |
 | 2.4GHz Rod Antenna | n/a | – | – | – | use with C6 `antenna: external` |
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟡 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
-| 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | ⚪ | data D0 |
+| 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | 🟡 | data D0 |
 | XIAO Starter Kit | n/a | – | – | – | Grove sensor bundle; candidate for a later `sensors/` |
 | ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | ⚪ | owns `xiao_spi` |
-| 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | ⚪ | D1 |
+| 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | 🟡 | D1 |
 | Bus Servo Driver Board | out | – | – | – | no ESPHome component for ST/SC servos |
 | RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | 🟡 | UART on D4/D5, DE D2 → no I2C |
 | 7-Pin Male Header | n/a | – | – | – | |
@@ -117,7 +117,7 @@ that are not listed there.
 
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
-| IO Expander (MCP23017) | v1 | `addons/io-expander.yaml` | ⚪ | uses `xiao_i2c` |
+| IO Expander (MCP23017) | v1 | `addons/io-expander.yaml` | 🟡 | uses `xiao_i2c` |
 | ePaper Display Board EE02–EE05 | v1 | `addons/epaper-ee0x.yaml` | ⚪ | S3 Plus only |
 | 7.5" ePaper Panel | phase 2 | – | – | C3 |
 | TRMNL 7.5" DIY Kit | phase 2 | – | – | S3 Plus |

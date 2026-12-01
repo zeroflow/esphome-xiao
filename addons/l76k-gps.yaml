@@ -1,0 +1,37 @@
+# addons/l76k-gps.yaml
+#
+# Seeed Studio L76K GNSS Module for XIAO — stackable module.
+#
+# Configures: the module's UART and an ESPHome `gps` with position and satellites.
+# Bus: owns gps_uart on D6 (XIAO TX -> module) / D7 (module -> XIAO RX), 9600 baud.
+#   Do not combine with buses/uart.yaml.
+# Exported ids:
+#   gps_uart  uart
+#   gps_gnss  gps — sensors "GPS Latitude", "GPS Longitude", "GPS Satellites"
+# Vars: none
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - addons/l76k-gps.yaml
+
+uart:
+  - id: gps_uart
+    tx_pin: ${xiao_d6}
+    rx_pin: ${xiao_d7}
+    baud_rate: 9600
+
+gps:
+  id: gps_gnss
+  uart_id: gps_uart
+  latitude:
+    name: "GPS Latitude"
+  longitude:
+    name: "GPS Longitude"
+  satellites:
+    name: "GPS Satellites"

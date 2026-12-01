@@ -1,0 +1,8 @@
+# expect: invalid
+# expect-error: requires component i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  ioexp: !include ../../addons/io-expander.yaml

@@ -156,7 +156,7 @@ packages:
   Stackable modules (XIAO-footprint boards on the pins) and Grove sensors only
   reference `xiao_i2c` / `xiao_spi`.
 - **No owning carrier** (bare XIAO + modules): user imports `buses/*.yaml` once.
-- Missing bus → ESPHome "Couldn't find ID xiao_i2c"; each module header names
+- Missing bus → ESPHome "Component <x> requires component i2c" (or "Couldn't find ID xiao_i2c" if another, differently named bus exists); each module header names
   its required bus.
 
 | Carrier | I2C D4/D5 | SPI D8–D10 | Var |
