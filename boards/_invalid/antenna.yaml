@@ -1,0 +1,4 @@
+# Included only when the `antenna` var has an unknown value. The key below is not
+# a component, so ESPHome stops with "Component not found: invalid_antenna_use_…",
+# which names the var and its allowed values.
+invalid_antenna_use_internal_external_switchable: {}

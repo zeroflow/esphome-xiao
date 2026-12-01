@@ -1,0 +1,10 @@
+# Part of boards/xiao-esp32c6.yaml — antenna: switchable.
+packages:
+  rf_switch_power: !include rf-switch-power.yaml
+
+switch:
+  - platform: gpio
+    id: c6_antenna_external
+    name: "External Antenna"
+    pin: RF_ANT_SELECT
+    restore_mode: RESTORE_DEFAULT_OFF

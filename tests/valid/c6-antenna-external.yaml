@@ -1,0 +1,12 @@
+# expect: valid
+# assert-present: restore_mode: ALWAYS_ON
+# assert-absent: ALWAYS_OFF
+# assert-absent: External Antenna
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32c6.yaml
+    vars:
+      antenna: external

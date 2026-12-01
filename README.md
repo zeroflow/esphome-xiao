@@ -43,7 +43,7 @@ that are not listed there.
 | XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | ⚪ | |
 | XIAO ESP32-S3 Plus | v1 | `boards/xiao-esp32s3-plus.yaml` | ⚪ | D11–D19; raw GPIO until upstream pin names ship |
 | XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | ⚪ | vars camera / mic; microSD not in v1 |
-| XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | ⚪ | hw on hand; var `antenna` |
+| XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟡 | hw on hand; var `antenna` |
 | XIAO ESP32-C5 | v1 | `boards/xiao-esp32c5.yaml` | ⚪ | raw GPIO until upstream pin names ship |
 | XIAO nRF52840 | later | – | – | ESPHome `nrf52` (Zephyr), BLE only, partial support |
 | XIAO nRF52840 Plus | later | – | – | as nRF52840; board id unverified |

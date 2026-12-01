@@ -1,0 +1,10 @@
+# Part of boards/xiao-esp32c6.yaml — antenna: internal | external.
+packages:
+  rf_switch_power: !include rf-switch-power.yaml
+
+switch:
+  - platform: gpio
+    id: c6_antenna_external
+    pin: RF_ANT_SELECT
+    restore_mode: ${ 'ALWAYS_ON' if antenna == 'external' else 'ALWAYS_OFF' }
+    internal: true

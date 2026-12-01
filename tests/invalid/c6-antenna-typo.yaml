@@ -1,0 +1,10 @@
+# expect: invalid
+# expect-error: invalid_antenna_use_internal_external_switchable
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32c6.yaml
+    vars:
+      antenna: externl

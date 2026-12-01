@@ -1,0 +1,10 @@
+# Part of boards/xiao-esp32c6.yaml — powers the RF switch (GPIO3 LOW).
+# gpio switches are set up at hardware priority, i.e. before Wi-Fi starts.
+switch:
+  - platform: gpio
+    id: c6_rf_switch_power
+    pin:
+      number: RF_SWITCH_EN
+      inverted: true
+    restore_mode: ALWAYS_ON
+    internal: true

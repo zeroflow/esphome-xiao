@@ -1,0 +1,12 @@
+# expect: valid
+# assert-present: board: seeed_xiao_esp32c6
+# assert-present: restore_mode: ALWAYS_OFF
+# assert-absent: External Antenna
+# assert-present: number: 3
+# assert-present: number: 14
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32c6.yaml
