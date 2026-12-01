@@ -25,7 +25,8 @@
 # Hardware notes (not verified on hardware yet):
 #   - The KE switch exists on v1.1 boards (after 2023-04-07) only; backlight and battery
 #     divider are behind it, so switch it on.
-#   - Touch INT polarity and whether the battery divider is gated are unverified.
+#   - Touch INT polarity, colour inversion (set as in Seeed's library) and whether the
+#     battery divider is gated are unverified; override via `!extend rounddisp_display`.
 #
 # Show something on the display:
 #   display:
@@ -68,6 +69,7 @@ display:
     spi_id: xiao_spi
     cs_pin: ${xiao_d1}
     dc_pin: ${xiao_d3}
+    invert_colors: true  # as Seeed's TFT_eSPI init (INVON) and ESPHome's GC9A01A boards
 
 output:
   - platform: ledc

@@ -1,5 +1,6 @@
 # expect: valid
 # assert-present: model: GC9A01A
+# assert-present: invert_colors: true
 # assert-present: platform: chsc6x
 # assert-present: platform: bm8563
 # assert-present: Battery Voltage

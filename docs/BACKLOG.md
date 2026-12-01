@@ -10,7 +10,7 @@ Open work after v1, roughly by priority. Status per product lives in the README 
   `neopixel` mode is hw-tested.
 - **S3 Sense microphone** — the camera is hw-tested; the mic part (`s3sense_mic`) is not.
   Observation: free heap 203 KB vs. 222 KB on the previous hand-written firmware (same camera settings).
-- **v1.1 add-ons (compile-only):** Round Display (touch INT polarity, battery divider gating, backlight via
+- **v1.1 add-ons (compile-only):** Round Display (touch INT polarity, colour inversion, battery divider gating, backlight via
   KE switch), CAN Bus (16 MHz bit timing on a real bus), mmWave (shipped baud rate 256000 vs. 9600).
 
 ## S3 family

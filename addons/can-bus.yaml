@@ -12,7 +12,8 @@
 #   canbus_can_id    this node's id for canbus.send, default "0x100"
 # Notes:
 #   - The board has a 16 MHz crystal; ESPHome's default (8 MHz) would give wrong bit rates.
-#   - INT (D6) is not used: ESPHome's mcp2515 polls, so D6 stays free (default UART TX!).
+#   - INT (D6) is not configured (ESPHome's mcp2515 polls), but the chip still drives it on
+#     every received frame — do not use D6 for anything else (e.g. buses/uart.yaml TX).
 #   - 120 Ω termination is closed via solder pad P1; RESET is pulled up on the board.
 # Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
 # Pin map: D7 CS · D8 SCK · D9 MISO · D10 MOSI

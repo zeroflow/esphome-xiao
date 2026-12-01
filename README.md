@@ -103,7 +103,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟢 hw-tested (C3, neopixel) | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
 | 24GHz mmWave Human Static Presence Module | v1.1 | `addons/mmwave-24ghz.yaml` | stackable | 🟡 | own UART D2/D3 @256000, `ld2410`; var `mmwave_presence_enabled`; Seeed's D6/D7 YAML is a separate C6 kit |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟢 hw-tested (C6) | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
-| CAN Bus Breakout Board | v1.1 | `addons/can-bus.yaml` | stackable | 🟡 | uses `xiao_spi`; CS D7, 16 MHz crystal; INT D6 unused (polled) |
+| CAN Bus Breakout Board | v1.1 | `addons/can-bus.yaml` | stackable | 🟡 | uses `xiao_spi`; CS D7, 16 MHz crystal; INT D6 driven by the chip but not read (polled) — keep D6 free |
 | Grove Base | n/a | – | carrier | ➖ | passive (pins only): use `buses/i2c.yaml` / `buses/uart.yaml`; port map in `docs/research/2026-12-01-later-addons-pins.md` |
 | Round Display | v1.1 | `addons/round-display.yaml` | carrier | 🟡 | owns `xiao_i2c` + `xiao_spi`; touch / RTC / battery vars; D6/D7 used → no UART/GPS; SD not in v1.1 |
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟡 | covered by the camera var |
