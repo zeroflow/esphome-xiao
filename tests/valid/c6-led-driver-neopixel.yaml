@@ -2,6 +2,7 @@
 # assert-absent: is deprecated
 # assert-present: Grove LED Strip
 # assert-present: num_leds: 8
+# assert-absent: rmt_symbols: 96
 # assert-absent: xiao_i2c
 esphome:
   name: t

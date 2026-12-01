@@ -1,0 +1,15 @@
+# expect: valid
+# Two RMT strips must fit the C3's TX memory (found on hardware: the second
+# channel failed with the default 96 symbols per strip).
+# assert-present: Grove LED Strip
+# assert-present: rmt_symbols: 48
+# assert-absent: rmt_symbols: 96
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml
+    vars:
+      leddrv_grove_mode: neopixel
