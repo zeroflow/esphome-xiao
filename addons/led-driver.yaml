@@ -57,7 +57,7 @@ light:
     pin: ${xiao_d0}
     num_leds: ${leddrv_led_count}
     chipset: WS2812
-    rgb_order: GRB
+    channel_colors: GRB
 
 binary_sensor:
   - platform: gpio

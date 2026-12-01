@@ -26,4 +26,4 @@ light:
     pin: ${xiao_d0}
     num_leds: 60
     chipset: WS2812
-    rgb_order: GRB
+    channel_colors: GRB

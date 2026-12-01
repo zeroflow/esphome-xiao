@@ -1,4 +1,5 @@
 # expect: valid
+# assert-absent: is deprecated
 # assert-present: id: xiao_i2c
 # assert-present: name: LED Strip
 # assert-present: Driver Button

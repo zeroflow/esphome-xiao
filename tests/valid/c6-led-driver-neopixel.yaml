@@ -1,4 +1,5 @@
 # expect: valid
+# assert-absent: is deprecated
 # assert-present: Grove LED Strip
 # assert-present: num_leds: 8
 # assert-absent: xiao_i2c

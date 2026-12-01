@@ -6,4 +6,4 @@ light:
     pin: ${xiao_d5}
     num_leds: ${leddrv_grove_led_count}
     chipset: WS2812
-    rgb_order: GRB
+    channel_colors: GRB
