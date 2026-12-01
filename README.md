@@ -60,7 +60,7 @@ that are not listed there.
 
 **Scope:** `v1` first release · `later` planned, blocked on something (see notes) ·
 `phase 2` gadgets/kits · `n/a` passive accessory, nothing to configure ·
-`out` not supported by ESPHome or not useful with it.
+`never` not possible with ESPHome (no platform, no radio, no component) — not planned.
 
 **Status:** ⚪ planned · 🟡 config-valid · 🟠 compiles · 🟢 hw-tested (board) · – not applicable
 
@@ -82,15 +82,15 @@ that are not listed there.
 | XIAO nRF54L15 Sense | later | – | – | ESPHome `dev` only |
 | XIAO nRF54LM20A | later | – | – | ESPHome `dev` only |
 | XIAO nRF54LM20A Sense | later | – | – | ESPHome `dev` only |
-| XIAO RP2040 | out | – | – | ESPHome `rp2040` works, but no radio → no API/Wi-Fi |
-| XIAO RP2040 Plus | out | – | – | as RP2040 |
-| XIAO RP2350 | out | – | – | as RP2040 |
-| XIAO MG24 | out | – | – | no ESPHome platform (EFR32) |
-| XIAO MG24 Sense | out | – | – | no ESPHome platform |
-| XIAO SAMD21 | out | – | – | no ESPHome platform |
-| XIAO SAMD21 Plus | out | – | – | no ESPHome platform |
-| XIAO RA4M1 | out | – | – | no ESPHome platform |
-| XIAO STM32C5 | out | – | – | no ESPHome platform |
+| XIAO RP2040 | never | – | – | ESPHome `rp2040` works, but no radio → no API/Wi-Fi |
+| XIAO RP2040 Plus | never | – | – | as RP2040 |
+| XIAO RP2350 | never | – | – | as RP2040 |
+| XIAO MG24 | never | – | – | no ESPHome platform (EFR32) |
+| XIAO MG24 Sense | never | – | – | no ESPHome platform |
+| XIAO SAMD21 | never | – | – | no ESPHome platform |
+| XIAO SAMD21 Plus | never | – | – | no ESPHome platform |
+| XIAO RA4M1 | never | – | – | no ESPHome platform |
+| XIAO STM32C5 | never | – | – | no ESPHome platform |
 
 ### Add-ons (22)
 
@@ -112,7 +112,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | XIAO Starter Kit | n/a | – | – | – | Grove sensor bundle; candidate for a later `sensors/` |
 | ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | 🟠 | owns `xiao_spi` |
 | 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | 🟠 | D1 |
-| Bus Servo Driver Board | out | – | – | – | no ESPHome component for ST/SC servos |
+| Bus Servo Driver Board | never | – | – | – | no ESPHome component for ST/SC servos |
 | RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | 🟠 | UART on D4/D5, DE D2 → no I2C |
 | 7-Pin Male Header | n/a | – | – | – | |
 | 2.4GHz FPC Antenna (nRF54L15) | n/a | – | – | – | |
@@ -126,7 +126,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | Product | Scope | Status | Notes |
 |---|---|---|---|
 | 1.47" IPS Touch Display (ESP32-S3) | phase 2 | – | JD9853A has no ESPHome driver; pin table vs. sample code mismatch |
-| 1.47" IPS Touch Display (nRF52840) | out | – | nRF52 + no driver |
+| 1.47" IPS Touch Display (nRF52840) | later | – | after the nRF52840 boards; JD9853A has no ESPHome driver |
 | 60GHz mmWave Breathing/Heartbeat MR60BHA2 | phase 2 | – | `seeed_mr60bha2`, C6 |
 | Smart IR Mate | phase 2 | – | C3, remote_transmitter/receiver; reset/LED pin conflicts to verify |
 | 1.14" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
@@ -136,12 +136,12 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | Soil Sensor | phase 2 | – | C6, ADC + deep sleep |
 | 60GHz mmWave Fall Detection MR60FDA2 | phase 2 | – | `seeed_mr60fda2`, C6 |
 | 0.96" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
-| XIAO Debug Mate | out | – | debug probe, not an ESPHome target |
-| 1.14" IPS Display (nRF52840) | out | – | nRF52 |
-| MIDI Synthesizer | out | – | no ESPHome component |
+| XIAO Debug Mate | never | – | debug probe, not an ESPHome target |
+| 1.14" IPS Display (nRF52840) | later | – | after the nRF52840 boards |
+| MIDI Synthesizer | never | – | no ESPHome component |
 | 2-Channel Wi-Fi AC Relay | phase 2 | – | C3, `bl0942` |
-| 0.96" IPS Display (nRF52840) | out | – | nRF52 |
-| Bus Servo Adapter | out | – | no ESPHome component |
+| 0.96" IPS Display (nRF52840) | later | – | after the nRF52840 boards |
+| Bus Servo Adapter | never | – | no ESPHome component |
 | 2-Channel AC Wi-Fi Energy Meter | phase 2 | – | C6, `bl0939` |
 
 ### Not on the catalog page
