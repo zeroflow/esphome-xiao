@@ -10,6 +10,8 @@ Open work after v1, roughly by priority. Status per product lives in the README 
   `neopixel` mode is hw-tested.
 - **S3 Sense microphone** — the camera is hw-tested; the mic part (`s3sense_mic`) is not.
   Observation: free heap 203 KB vs. 222 KB on the previous hand-written firmware (same camera settings).
+- **v1.1 add-ons (compile-only):** Round Display (touch INT polarity, battery divider gating, backlight via
+  KE switch), CAN Bus (16 MHz bit timing on a real bus), mmWave (shipped baud rate 256000 vs. 9600).
 
 ## S3 family
 Seeed's line-up is a hierarchy: **S3** (castellations only) → **S3 Plus** (adds the back pads D11–D19 and the
@@ -26,15 +28,12 @@ current Sense base boards look like Plus boards).
 - ESPHome PR "[esp32] Pin names for Seeed XIAO ESP32-C5 and ESP32-S3 Plus" (maintainer opens it). Once
   released, switch `boards/xiao-esp32c5.yaml` and `boards/xiao-esp32s3-plus.yaml` to silkscreen names.
 
-## v1.1 candidates (pins confirmed, see docs/research/2026-12-01-later-addons-pins.md)
-- Round Display (GC9A01A, CHSC6X touch, BM8563) — carrier, owns `xiao_i2c` + `xiao_spi`.
-- CAN Bus (MCP2515, CS D7, INT D6, **16 MHz**) — stackable, uses `xiao_spi`.
-- Grove Base — carrier, pin map + `grove_mode`.
-- 24GHz mmWave add-on (LD2410B on D2/D3, 256000 baud).
-- Later, once hardware is around: Wio-SX1262 (RF_SW1 handling), XIAOML/IMU kit (I2C pins unconfirmed).
+## After v1.1
+- Once hardware is around: Wio-SX1262 (RF_SW1 handling), XIAOML/IMU kit (I2C pins unconfirmed).
+- Grove Base: no package — passive board, `buses/i2c.yaml` / `buses/uart.yaml` cover it (decided 2026-12-01).
 
 ## Other
 - wifi-airquality migrates to esphome-xiao after v1.0.0 (id renames: `bus_a` → `xiao_i2c`, `oled` →
   `expbase_oled`, `aqi_strip` → `leddrv_strip`/`leddrv_grove_strip`, …).
-- Two board packages imported together are not detected (documented; a guard would cost a runtime component).
+- Two board packages imported together are not detected — by design: two boards cannot be combined physically, so no guard (decided 2026-12-01; a guard via marker substitutions would work without a runtime component).
 - Phase 2: gadgets / kits under `kits/`.
