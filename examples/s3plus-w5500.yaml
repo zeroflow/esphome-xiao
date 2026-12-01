@@ -1,0 +1,18 @@
+# XIAO W5500 Ethernet Adapter (S3 Plus) — wired network, no Wi-Fi.
+esphome:
+  name: xiao-s3plus-w5500
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: v1.0.0
+    files:
+      - boards/xiao-esp32s3-plus.yaml
+      - addons/w5500.yaml
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome

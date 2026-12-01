@@ -1,0 +1,17 @@
+# expect: valid
+# assert-present: board: seeed_xiao_esp32c3
+# assert-present: number: 5
+esphome:
+  name: t
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: "@@REF@@"
+    files:
+      - boards/xiao-esp32c3.yaml
+
+binary_sensor:
+  - platform: gpio
+    pin: ${xiao_d3}
+    name: d3

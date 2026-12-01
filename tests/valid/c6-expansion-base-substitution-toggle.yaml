@@ -1,0 +1,15 @@
+# expect: valid
+# A toggle set under top-level substitutions applies in the package AND is
+# readable in the consumer's own config (vars: only apply inside the package).
+# assert-absent: pcf8563
+# assert-present: comment: rtc=false
+esphome:
+  name: t
+  comment: "rtc=${expbase_rtc_enabled}"
+
+substitutions:
+  expbase_rtc_enabled: "false"
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include ../../addons/expansion-base.yaml

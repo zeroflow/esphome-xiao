@@ -1,0 +1,19 @@
+# buses/i2c.yaml
+#
+# XIAO I2C bus on D4 (SDA) / D5 (SCL).
+#
+# Import exactly once, and only when no carrier board owns the bus (a carrier
+# such as addons/expansion-base.yaml already includes this file). Importing it
+# twice fails with "ID xiao_i2c redefined".
+# Exported ids: xiao_i2c
+# Requires: a board package (pin substitutions)
+# Change bus settings with:
+#   i2c:
+#     - id: !extend xiao_i2c
+#       frequency: 400kHz
+
+i2c:
+  - id: xiao_i2c
+    sda: ${xiao_d4}
+    scl: ${xiao_d5}
+    scan: true

@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: External Antenna
+# assert-present: RESTORE_DEFAULT_OFF
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32c6.yaml
+    vars:
+      antenna: switchable

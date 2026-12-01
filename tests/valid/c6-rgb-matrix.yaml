@@ -1,0 +1,10 @@
+# expect: valid
+# assert-absent: is deprecated
+# assert-present: num_leds: 60
+# assert-present: name: RGB Matrix
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  matrix: !include ../../addons/rgb-matrix.yaml

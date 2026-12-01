@@ -1,0 +1,20 @@
+# expect: valid
+# assert-absent: pcf8563
+# assert-present: platform: ssd1306_i2c
+# assert-present: id: xiao_i2c
+esphome:
+  name: t
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: "@@REF@@"
+    files:
+      - boards/xiao-esp32c6.yaml
+      - path: addons/expansion-base.yaml
+        vars:
+          expbase_rtc_enabled: "false"
+
+wifi:
+  ssid: test-ssid
+  password: test-password

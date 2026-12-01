@@ -1,0 +1,27 @@
+# addons/relay.yaml
+#
+# Seeed Studio 1-Channel Relay for XIAO — stackable module.
+#
+# Configures: the relay (10 A / 250 VAC) on D1.
+# Bus: none. D1 is also the Expansion Base user button: with the Expansion Base set
+#   expbase_button_enabled: "false", otherwise ESPHome reports a pin conflict.
+# Exported ids:
+#   relay_switch  switch "Relay", restores its last state (default off)
+# Vars: none
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - addons/relay.yaml
+
+switch:
+  - platform: gpio
+    id: relay_switch
+    name: "Relay"
+    pin: ${xiao_d1}
+    restore_mode: RESTORE_DEFAULT_OFF

@@ -1,0 +1,12 @@
+# expect: invalid
+# expect-error: include condition
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+    vars:
+      expbase_rtc_enabled: "maybe"
+  net: !include ../common/wifi.yaml

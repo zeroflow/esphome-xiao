@@ -2,3 +2,9 @@ docs/superpowers/plans/
 .esphome/
 secrets.yaml
 __pycache__/
+.superpowers/
+.venv/
+tests/**/.esphome/
+examples/.esphome/
+examples/secrets.yaml
+.matrix/

@@ -1,0 +1,13 @@
+# Part of addons/expansion-base.yaml — 0.96" OLED. No default lambda: consumers
+# add content with `!extend expbase_oled`.
+font:
+  - file: "gfonts://Roboto"
+    id: expbase_font
+    size: 14
+
+display:
+  - platform: ssd1306_i2c
+    id: expbase_oled
+    model: "SSD1306 128x64"
+    address: 0x3C
+    i2c_id: xiao_i2c

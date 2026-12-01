@@ -1,0 +1,12 @@
+# Part of boards/xiao-esp32s3-sense.yaml — PDM microphone.
+i2s_audio:
+  - id: s3sense_i2s
+    i2s_lrclk_pin: GPIO42
+
+microphone:
+  - platform: i2s_audio
+    id: s3sense_mic
+    i2s_audio_id: s3sense_i2s
+    i2s_din_pin: GPIO41
+    adc_type: external
+    pdm: true

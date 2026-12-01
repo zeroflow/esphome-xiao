@@ -1,0 +1,12 @@
+# expect: valid
+# assert-present: Grove LED Strip
+# assert-absent: rmt_symbols: 192
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml
+    vars:
+      leddrv_grove_mode: neopixel

@@ -1,0 +1,9 @@
+# Part of addons/expansion-base.yaml — user button on D1.
+binary_sensor:
+  - platform: gpio
+    id: expbase_button
+    name: "User Button"
+    pin:
+      number: ${xiao_d1}
+      mode: INPUT_PULLUP
+      inverted: true

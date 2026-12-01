@@ -1,0 +1,10 @@
+# expect: valid
+# assert-present: scl: 6
+# assert-present: number: 4
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-plus.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml

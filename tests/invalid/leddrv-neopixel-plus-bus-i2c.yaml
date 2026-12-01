@@ -1,0 +1,12 @@
+# expect: invalid
+# expect-error: multiple places
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml
+    vars:
+      leddrv_grove_mode: neopixel
+  bus: !include ../../buses/i2c.yaml

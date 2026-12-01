@@ -1,0 +1,10 @@
+# expect: valid
+# assert-present: id: gps_uart
+# assert-present: baud_rate: 9600
+# assert-present: GPS Satellites
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  gps: !include ../../addons/l76k-gps.yaml

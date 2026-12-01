@@ -1,0 +1,11 @@
+# expect: invalid
+# expect-error: redefined
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+  bus: !include ../../buses/i2c.yaml
+  net: !include ../common/wifi.yaml

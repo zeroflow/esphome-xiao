@@ -1,0 +1,12 @@
+# expect: valid
+# assert-absent: xiao_i2c
+# assert-present: COB 1
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  addon: !include
+    file: ../../addons/cob-led-driver.yaml
+    vars:
+      cobdrv_grove_mode: none

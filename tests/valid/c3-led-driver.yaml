@@ -1,0 +1,14 @@
+# expect: valid
+# assert-absent: is deprecated
+# assert-present: id: xiao_i2c
+# assert-present: name: LED Strip
+# assert-present: Driver Button
+# assert-present: num_leds: 10
+# assert-absent: Grove LED Strip
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml

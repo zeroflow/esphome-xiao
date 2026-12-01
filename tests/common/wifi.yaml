@@ -1,0 +1,4 @@
+# Test-only network stub: some parts (e.g. the RTC's SNTP) require a network component.
+wifi:
+  ssid: test-ssid
+  password: test-password

@@ -1,0 +1,10 @@
+# expect: valid
+# assert-present: number: 38
+# assert-present: number: 44
+# assert-present: id: xiao_spi
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-plus.yaml
+  epd: !include ../../addons/epaper-ee0x.yaml

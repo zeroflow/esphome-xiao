@@ -1,0 +1,33 @@
+# addons/w5500.yaml
+#
+# Seeed Studio XIAO W5500 Ethernet Adapter (PoE) — XIAO ESP32-S3 Plus only.
+#
+# Configures: wired Ethernet through the W5500 (pins as in Seeed's own config,
+#   Seeed-Studio/xiao-esphome-projects: xiao-w5500-ethernet-adapter.yaml).
+# Bus: none — the `ethernet:` component drives D8/D9/D10 itself. Do not import
+#   buses/spi.yaml or another SPI carrier ("ethernet and spi are both using
+#   interface SPI2_HOST").
+# Network: Ethernet replaces Wi-Fi; do not add `wifi:`.
+# Exported ids: w5500_eth (ethernet)
+# Vars: none
+# Boards: S3 Plus only (interrupt on D16) — on other boards ESPHome reports an
+#   unknown ${xiao_d16}.
+# Pin map: D1 CS · D8 SCK · D9 MISO · D10 MOSI · D16 INT
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32s3-plus.yaml
+#         - addons/w5500.yaml
+
+ethernet:
+  id: w5500_eth
+  type: W5500
+  clk_pin: ${xiao_d8}
+  mosi_pin: ${xiao_d10}
+  miso_pin: ${xiao_d9}
+  cs_pin: ${xiao_d1}
+  interrupt_pin: ${xiao_d16}

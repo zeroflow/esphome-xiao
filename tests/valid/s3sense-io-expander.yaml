@@ -1,0 +1,11 @@
+# expect: valid
+# S3 Sense with the camera on + buses/i2c.yaml + a module that names its bus.
+# assert-present: esp32_camera
+# assert-present: mcp23017
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-sense.yaml
+  i2c: !include ../../buses/i2c.yaml
+  ioexp: !include ../../addons/io-expander.yaml

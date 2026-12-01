@@ -1,0 +1,8 @@
+# expect: invalid
+# expect-error: Cannot resolve pin name '${xiao_d11}'
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  epd: !include ../../addons/epaper-ee0x.yaml

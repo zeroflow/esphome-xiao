@@ -1,0 +1,9 @@
+# Part of addons/expansion-base.yaml — passive buzzer on D3 (A3).
+output:
+  - platform: ledc
+    id: expbase_buzzer_out
+    pin: ${xiao_d3}
+
+rtttl:
+  id: expbase_buzzer
+  output: expbase_buzzer_out

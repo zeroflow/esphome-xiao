@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: model: 2.90inv2
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  epd: !include
+    file: ../../addons/epaper-driver-v2.yaml
+    vars:
+      epd_model: 2.90inv2

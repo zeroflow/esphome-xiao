@@ -1,0 +1,49 @@
+# addons/epaper-driver-v2.yaml
+#
+# Seeed Studio ePaper Driver Board for XIAO (v2) — carrier board.
+#
+# Configures: an SPI e-paper panel on the board's 24-pin FPC connector.
+#   Same wiring as Seeed's XIAO 7.5" ePaper Panel (wiki: xiao_075inch_epaper_panel_esphome).
+# Bus: OWNS xiao_spi (D8 SCK, D10 MOSI, no MISO — D9 stays free). Do not import
+#   buses/spi.yaml as well.
+# Exported ids:
+#   xiao_spi     spi bus
+#   epd_display  display waveshare_epaper, update_interval never, no default content
+#                (consumers add a lambda / pages via `!extend epd_display`)
+# Vars:
+#   epd_model          waveshare_epaper model (default "7.50inv2", Seeed's 7.5" panel)
+#   epd_busy_inverted  "true" (default, as in Seeed's config) | "false"
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D0 RST · D1 CS · D2 BUSY · D3 DC · D8 SCK · D10 MOSI
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - path: addons/epaper-driver-v2.yaml
+#           vars: { epd_model: 2.90inv2 }
+
+substitutions:
+  epd_model: 7.50inv2
+  epd_busy_inverted: "true"
+
+spi:
+  - id: xiao_spi
+    clk_pin: ${xiao_d8}
+    mosi_pin: ${xiao_d10}
+
+display:
+  - platform: waveshare_epaper
+    id: epd_display
+    spi_id: xiao_spi
+    model: ${epd_model}
+    cs_pin: ${xiao_d1}
+    dc_pin: ${xiao_d3}
+    reset_pin: ${xiao_d0}
+    busy_pin:
+      number: ${xiao_d2}
+      inverted: ${epd_busy_inverted}
+    update_interval: never

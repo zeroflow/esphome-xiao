@@ -1,0 +1,29 @@
+# addons/rgb-matrix.yaml
+#
+# Seeed Studio 6x10 RGB WS2812 Matrix for XIAO — stackable module.
+#
+# Configures: the 60 WS2812 LEDs as one addressable light on D0.
+# Bus: none.
+# Exported ids:
+#   rgbmtx_strip  light esp32_rmt_led_strip "RGB Matrix", 60 LEDs
+#     (wrap it in an addressable_light display for text/graphics)
+# Vars: none
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - addons/rgb-matrix.yaml
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: rgbmtx_strip
+    name: "RGB Matrix"
+    pin: ${xiao_d0}
+    num_leds: 60
+    chipset: WS2812
+    channel_colors: GRB

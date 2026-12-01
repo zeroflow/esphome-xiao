@@ -1,0 +1,14 @@
+# expect: valid
+# Consumers override camera settings by plain keys (esp32_camera is not a list).
+# assert-present: name: Front Door
+# assert-present: resolution: 1600X1200
+# assert-present: i2c_id: s3sense_sccb
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-sense.yaml
+
+esp32_camera:
+  name: "Front Door"
+  resolution: 1600x1200

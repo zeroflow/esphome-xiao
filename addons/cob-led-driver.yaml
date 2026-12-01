@@ -1,0 +1,92 @@
+# addons/cob-led-driver.yaml
+#
+# Seeed Studio COB LED Driver Board for XIAO — carrier board.
+#
+# Configures: two high-side on/off channels and four PWM (dimmable) channels for
+#   COB LED strips, plus the Grove I2C connector.
+# Bus: OWNS xiao_i2c when cobdrv_grove_mode is "i2c" — do not import buses/i2c.yaml
+#   as well. In "none" D4/D5 are free. D8/D9 are PWM channels, so no SPI.
+# Exported ids:
+#   cobdrv_out1, cobdrv_out2      output gpio, D0 / D1 (high-side on/off)
+#   cobdrv_switch1, cobdrv_switch2 switch "COB Power 1" / "COB Power 2"
+#   cobdrv_pwm1 … cobdrv_pwm4     output ledc, inverted (active-low), D2 / D3 / D8 / D9
+#   cobdrv_light1 … cobdrv_light4 light monochromatic "COB 1" … "COB 4"
+#   xiao_i2c                      i2c bus D4/D5                [grove_mode i2c]
+# Vars:
+#   cobdrv_grove_mode  i2c | none (default i2c)
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D0/D1 on/off · D2/D3/D8/D9 PWM · D4/D5 Grove I2C
+# On the C3, D0/D8/D9 are strapping pins (ESPHome warns): if a C3 does not boot on
+#   this board, disconnect the LED load on D8/D9 and report it.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - addons/cob-led-driver.yaml
+
+substitutions:
+  cobdrv_grove_mode: i2c
+
+packages:
+  cobdrv_grove_i2c: !include
+    file: ../buses/i2c.yaml
+    condition: ${ cobdrv_grove_mode == 'i2c' }
+  cobdrv_grove_invalid: !include
+    file: _invalid/cobdrv_grove_mode.yaml
+    condition: ${ cobdrv_grove_mode not in ['i2c', 'none'] }
+
+output:
+  - platform: gpio
+    id: cobdrv_out1
+    pin: ${xiao_d0}
+  - platform: gpio
+    id: cobdrv_out2
+    pin: ${xiao_d1}
+  - platform: ledc
+    id: cobdrv_pwm1
+    pin: ${xiao_d2}
+    inverted: true
+  - platform: ledc
+    id: cobdrv_pwm2
+    pin: ${xiao_d3}
+    inverted: true
+  - platform: ledc
+    id: cobdrv_pwm3
+    pin: ${xiao_d8}
+    inverted: true
+  - platform: ledc
+    id: cobdrv_pwm4
+    pin: ${xiao_d9}
+    inverted: true
+
+switch:
+  - platform: output
+    id: cobdrv_switch1
+    name: "COB Power 1"
+    output: cobdrv_out1
+  - platform: output
+    id: cobdrv_switch2
+    name: "COB Power 2"
+    output: cobdrv_out2
+
+light:
+  - platform: monochromatic
+    id: cobdrv_light1
+    name: "COB 1"
+    output: cobdrv_pwm1
+  - platform: monochromatic
+    id: cobdrv_light2
+    name: "COB 2"
+    output: cobdrv_pwm2
+  - platform: monochromatic
+    id: cobdrv_light3
+    name: "COB 3"
+    output: cobdrv_pwm3
+  - platform: monochromatic
+    id: cobdrv_light4
+    name: "COB 4"
+    output: cobdrv_pwm4

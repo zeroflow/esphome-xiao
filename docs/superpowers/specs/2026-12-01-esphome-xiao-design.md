@@ -156,7 +156,7 @@ packages:
   Stackable modules (XIAO-footprint boards on the pins) and Grove sensors only
   reference `xiao_i2c` / `xiao_spi`.
 - **No owning carrier** (bare XIAO + modules): user imports `buses/*.yaml` once.
-- Missing bus → ESPHome "Couldn't find ID xiao_i2c"; each module header names
+- Missing bus → ESPHome "Component <x> requires component i2c" (or "Couldn't find ID xiao_i2c" if another, differently named bus exists); each module header names
   its required bus.
 
 | Carrier | I2C D4/D5 | SPI D8–D10 | Var |
@@ -203,16 +203,14 @@ Pin sources: `docs/research/2026-12-01-xiao-catalog.md`.
 
 ## 10. Support matrix (README.md, also internal tracking)
 
-One table, one row per package:
+Tables follow the Seeed catalog (dev boards / add-ons / gadgets / not listed /
+buses), one row per product: Product, Scope, Package, (Type), Status, Notes.
 
-| Package | Type | Boards | Vars / modes | Status | Notes |
-|---|---|---|---|---|---|
-| `addons/expansion-base.yaml` | carrier | C3 C5 C6 S3 | `expbase_{oled,rtc,buzzer,button}_enabled` | 🟢 hw-tested (C6) | servo pin unverified |
-
-Status levels (ascending): ⚪ planned · 🟡 config-valid (`esphome config` in CI) ·
-🟠 compiles · 🟢 hw-tested on <board>. "Boards" lists boards where the example
-reached at least 🟡. Kept by hand; `validate.sh` fails if a package under
-`boards/`, `addons/` or `buses/` is missing from the table.
+Status levels (ascending): ⚪ planned · 🟡 compiles (config-valid is checked in CI
+but not shown) · 🟢 hw-tested on <board>; ⏳ later · 📅 phase 2 · ⚫ never · ➖ n/a. Add-ons are tested on every v1 board, so
+there is no per-board column; board restrictions (EE0x, W5500: S3 Plus only) are
+in Notes. Kept by hand; `scripts/validate.py` fails if a package under `boards/`,
+`addons/` or `buses/` is missing from the README.
 
 ## 11. Release criteria and hardware
 

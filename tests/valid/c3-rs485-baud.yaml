@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: baud_rate: 19200
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  addon: !include
+    file: ../../addons/rs485.yaml
+    vars:
+      rs485_baud_rate: "19200"

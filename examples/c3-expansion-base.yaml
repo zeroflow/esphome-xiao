@@ -1,0 +1,27 @@
+# XIAO ESP32-C3 on the Expansion Base: clock on the OLED, RTC keeps time offline.
+esphome:
+  name: xiao-c3-expansion-base
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: v1.0.0
+    files:
+      - boards/xiao-esp32c3.yaml
+      - addons/expansion-base.yaml
+
+display:
+  - id: !extend expbase_oled
+    lambda: |-
+      it.strftime(0, 0, id(expbase_font), "%H:%M:%S", id(expbase_rtc).now());
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

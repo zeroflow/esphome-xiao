@@ -1,0 +1,38 @@
+# addons/rs485.yaml
+#
+# Seeed Studio RS485 Breakout Board for XIAO — carrier board.
+#
+# Configures: the UART to the TP8485E transceiver.
+# Bus: owns rs485_uart on D4 (TX) / D5 (RX). D4/D5 are therefore NOT available for
+#   I2C — combining this with buses/i2c.yaml or an I2C carrier fails with
+#   "Pin … is used in multiple places".
+# Direction (DE) is on D2. The board switches direction automatically by default;
+#   only if you changed that jumper add e.g. `modbus: flow_control_pin: ${xiao_d2}`.
+# Exported ids:
+#   rs485_uart  uart, D4 TX / D5 RX
+# Vars:
+#   rs485_baud_rate  (default "9600")
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+#
+# Use with Modbus:
+#   modbus:
+#     uart_id: rs485_uart
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - path: addons/rs485.yaml
+#           vars: { rs485_baud_rate: "19200" }
+
+substitutions:
+  rs485_baud_rate: "9600"
+
+uart:
+  - id: rs485_uart
+    tx_pin: ${xiao_d4}
+    rx_pin: ${xiao_d5}
+    baud_rate: ${rs485_baud_rate}

@@ -1,0 +1,60 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.11.1
+      - name: Harness unit tests
+        run: python3 -m unittest scripts/test_validate.py -v
+      - name: Validate packages
+        run: python3 scripts/validate.py --board-matrix --remote-ref ${{ github.event.pull_request.head.sha || github.sha }}
+
+  compile:
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - c3-expansion-base
+          - c5-minimal
+          - c6-led-driver
+          - s3-minimal
+          - s3sense-camera
+          - s3plus-w5500
+          - c6-modules
+          - c3-rs485
+          - c6-cob-led-driver
+          - c3-epaper-v2
+          - s3plus-ee0x
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.11.1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ matrix.example }}-${{ hashFiles('.github/workflows/validate.yml') }}
+      - name: Compile (packages at the commit under test)
+        working-directory: examples
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXAMPLE: ${{ matrix.example }}.yaml
+        run: |
+          cp secrets.yaml.example secrets.yaml
+          sed -i -E "s|^(\s*ref:) .*$|\1 ${SHA}|" "$EXAMPLE"
+          grep -q "ref: ${SHA}" "$EXAMPLE" || { echo "::error::$EXAMPLE does not import packages at ${SHA}"; exit 1; }
+          esphome compile "$EXAMPLE"
