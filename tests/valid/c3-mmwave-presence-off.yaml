@@ -1,0 +1,13 @@
+# expect: valid
+# assert-present: id: mmwave_radar
+# assert-absent: Presence
+# assert-absent: Moving Target
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  mmwave: !include
+    file: ../../addons/mmwave-24ghz.yaml
+    vars:
+      mmwave_presence_enabled: "false"

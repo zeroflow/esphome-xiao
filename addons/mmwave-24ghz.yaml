@@ -1,0 +1,51 @@
+# addons/mmwave-24ghz.yaml
+#
+# Seeed Studio 24GHz mmWave for XIAO (LD2410B, human static presence) — stackable module.
+#
+# Configures: the module's UART and the ESPHome `ld2410` hub, plus three presence
+#   binary_sensors.
+# Bus: owns mmwave_uart on D3 (XIAO TX -> sensor RX) / D2 (sensor TX -> XIAO RX),
+#   256000 baud. Seeed's wiki YAML says 9600; the LD2410B factory default (and Seeed's
+#   PC tool) is 256000.
+# Exported ids:
+#   mmwave_uart     uart
+#   mmwave_radar    ld2410 hub — add more entities with `platform: ld2410`,
+#                   `ld2410_id: mmwave_radar` (distances, gates, config numbers/switches)
+#   mmwave_presence binary_sensor "Presence"       [presence]
+#   mmwave_moving   binary_sensor "Moving Target"  [presence]
+#   mmwave_still    binary_sensor "Still Target"   [presence]
+# Vars:
+#   mmwave_presence_enabled  "true" (default) | "false"
+# Not this package: Seeed's battery mmWave deep-sleep kit (UART D6/D7, radar power D8) —
+#   a separate product, planned for phase 2 under kits/.
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D2 RX · D3 TX
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.1.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - addons/mmwave-24ghz.yaml
+
+substitutions:
+  mmwave_presence_enabled: "true"
+
+packages:
+  mmwave_presence: !include
+    file: mmwave-24ghz/presence.yaml
+    condition: ${mmwave_presence_enabled}
+
+uart:
+  - id: mmwave_uart
+    tx_pin: ${xiao_d3}
+    rx_pin: ${xiao_d2}
+    baud_rate: 256000
+    parity: NONE
+    stop_bits: 1
+
+ld2410:
+  id: mmwave_radar
+  uart_id: mmwave_uart

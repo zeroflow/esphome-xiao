@@ -72,3 +72,7 @@ be unique across packages (design §6).
 | `canbus_bit_rate` | substitution (var) | `addons/can-bus.yaml` | default `500KBPS` |
 | `canbus_can_id` | substitution (var) | `addons/can-bus.yaml` | default `"0x100"` |
 | `canbus_mcp` | id (canbus) | `addons/can-bus.yaml` | mcp2515, CS D7, 16 MHz, uses `xiao_spi` |
+| `mmwave_presence_enabled` | substitution (var) | `addons/mmwave-24ghz.yaml` | default `"true"` |
+| `mmwave_uart` | id (uart) | `addons/mmwave-24ghz.yaml` | D3 TX / D2 RX, 256000 |
+| `mmwave_radar` | id (ld2410) | `addons/mmwave-24ghz.yaml` | |
+| `mmwave_presence`, `mmwave_moving`, `mmwave_still` | id (binary_sensor) | `addons/mmwave-24ghz/presence.yaml` | "Presence", "Moving Target", "Still Target" |

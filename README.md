@@ -101,7 +101,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 |---|---|---|---|---|---|
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | 🟡 | own UART D6/D7, `gps` |
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟢 hw-tested (C3, neopixel) | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
-| 24GHz mmWave Human Static Presence Module | later | – | stackable | ⏳ | pins confirmed (UART D2/D3, `ld2410`, 256000 baud) → v1.1 candidate; Seeed's D6/D7 YAML is a separate C6 kit |
+| 24GHz mmWave Human Static Presence Module | v1.1 | `addons/mmwave-24ghz.yaml` | stackable | 🟡 | own UART D2/D3 @256000, `ld2410`; var `mmwave_presence_enabled`; Seeed's D6/D7 YAML is a separate C6 kit |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟢 hw-tested (C6) | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
 | CAN Bus Breakout Board | v1.1 | `addons/can-bus.yaml` | stackable | 🟡 | uses `xiao_spi`; CS D7, 16 MHz crystal; INT D6 unused (polled) |
 | Grove Base | later | – | carrier | ⏳ | pin map confirmed from KiCad → v1.1 candidate (pin map + `grove_mode`) |

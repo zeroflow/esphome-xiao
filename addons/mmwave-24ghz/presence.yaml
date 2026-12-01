@@ -1,0 +1,13 @@
+# Part of addons/mmwave-24ghz.yaml — presence binary_sensors of the LD2410B.
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: mmwave_radar
+    has_target:
+      id: mmwave_presence
+      name: "Presence"
+    has_moving_target:
+      id: mmwave_moving
+      name: "Moving Target"
+    has_still_target:
+      id: mmwave_still
+      name: "Still Target"
