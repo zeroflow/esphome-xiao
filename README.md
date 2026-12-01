@@ -69,11 +69,11 @@ that are not listed there.
 
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
-| XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | 🟠 | hw on hand |
+| XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | 🟢 hw-tested (C3) | hw on hand |
 | XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | 🟠 | |
 | XIAO ESP32-S3 Plus | v1 | `boards/xiao-esp32s3-plus.yaml` | 🟠 | D11–D19; raw GPIO until upstream pin names ship |
 | XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | 🟠 | vars camera / mic; microSD not in v1 |
-| XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟠 | hw on hand; var `antenna` |
+| XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟢 hw-tested (C6) | var `antenna`; hw-tested with `internal` only — `external` / `switchable` untested |
 | XIAO ESP32-C5 | v1 | `boards/xiao-esp32c5.yaml` | 🟠 | raw GPIO until upstream pin names ship |
 | XIAO nRF52840 | later | – | ⏳ | ESPHome `nrf52` (Zephyr), BLE only, partial support |
 | XIAO nRF52840 Plus | later | – | ⏳ | as nRF52840; board id unverified |
@@ -100,9 +100,9 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | Product | Scope | Package | Type | Status | Notes |
 |---|---|---|---|---|---|
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | 🟠 | own UART D6/D7, `gps` |
-| LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟠 | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
+| LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟢 hw-tested (C3, neopixel) | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
 | 24GHz mmWave Human Static Presence Module | later | – | stackable | ⏳ | pins confirmed (UART D2/D3, `ld2410`, 256000 baud) → v1.1 candidate; Seeed's D6/D7 YAML is a separate C6 kit |
-| Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟠 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
+| Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟢 hw-tested (C6) | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
 | CAN Bus Breakout Board | later | – | stackable | ⏳ | pins confirmed (CS D7, INT D6, 16 MHz crystal, `mcp2515`) → v1.1 candidate |
 | Grove Base | later | – | carrier | ⏳ | pin map confirmed from KiCad → v1.1 candidate (pin map + `grove_mode`) |
 | Round Display | later | – | carrier | ⏳ | pins confirmed (GC9A01A, CHSC6X touch, BM8563 RTC) → v1.1 candidate |
