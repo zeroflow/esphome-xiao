@@ -39,6 +39,7 @@ jobs:
           - c6-round-display
           - s3-can-bus
           - c3-mmwave
+          - c6-wio-sx1262
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -76,3 +76,7 @@ be unique across packages (design §6).
 | `mmwave_uart` | id (uart) | `addons/mmwave-24ghz.yaml` | D3 TX / D2 RX, 256000 |
 | `mmwave_radar` | id (ld2410) | `addons/mmwave-24ghz.yaml` | |
 | `mmwave_presence`, `mmwave_moving`, `mmwave_still` | id (binary_sensor) | `addons/mmwave-24ghz/presence.yaml` | "Presence", "Moving Target", "Still Target" |
+| `sx1262_frequency` | substitution (var) | `addons/wio-sx1262.yaml`, `addons/wio-sx1262-b2b.yaml` | default `868MHz`; the two packages are mutually exclusive |
+| `sx1262_radio` | id (sx126x) | same | LoRa, TCXO 1.8 V, DIO2 RF switch, uses `xiao_spi` |
+| `sx1262_rf_sw1` | id (switch, internal) | same | RF_SW1 held high (edge D5, B2B D11) |
+| `sx1262_button` | id (binary_sensor) | `addons/wio-sx1262.yaml` | "LoRa Button", D0 (edge module only) |

@@ -1,0 +1,15 @@
+# expect: valid
+# assert-present: hw_version: sx1262
+# assert-present: tcxo_voltage: 1_8V
+# assert-present: rf_switch: true
+# assert-present: restore_mode: ALWAYS_ON
+# assert-present: LoRa Button
+# assert-present: frequency: 868
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  spi: !include ../../buses/spi.yaml
+  lora: !include ../../addons/wio-sx1262.yaml
+  net: !include ../common/wifi.yaml

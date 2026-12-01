@@ -1,0 +1,67 @@
+# addons/wio-sx1262.yaml
+#
+# Seeed Studio Wio-SX1262 for XIAO, edge-pin module (LoRa) — stackable module.
+# For the B2B kit (XIAO ESP32-S3 Plus) use addons/wio-sx1262-b2b.yaml instead — same ids,
+#   never import both.
+#
+# Configures: the SX1262 radio (TCXO 1.8 V on DIO3, DIO2 drives the RF switch), its RF_SW1
+#   line and the module's user button.
+# Bus: USES xiao_spi — import buses/spi.yaml unless a carrier already owns it. Without a
+#   bus ESPHome reports "Component sx126x requires component spi".
+# Exported ids:
+#   sx1262_radio   sx126x, LoRa — tune it via `sx126x: - id: !extend sx1262_radio`
+#                  (spreading_factor, bandwidth, pa_power, on_packet, …)
+#   sx1262_rf_sw1  switch (internal), RF_SW1 held high from boot
+#   sx1262_button  binary_sensor "LoRa Button" on D0
+# Vars:
+#   sx1262_frequency  default "868MHz" (EU868); e.g. "915MHz" for US915
+# Hardware notes (not verified on hardware yet):
+#   - RF_SW1 is held high statically. Meshtastic toggles it per RX/TX; ESPHome's sx126x has
+#     no RX-enable pin. If TX or RX range is poor, this is the first suspect.
+#   - Button polarity (active-low assumed).
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D0 button · D1 DIO1 · D2 RST · D3 BUSY · D4 NSS · D5 RF_SW1 · D8 SCK · D9 MISO ·
+#   D10 MOSI — D4/D5 are taken, so no I2C.
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.1.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - buses/spi.yaml
+#         - path: addons/wio-sx1262.yaml
+#           vars: { sx1262_frequency: 868MHz }
+
+substitutions:
+  sx1262_frequency: 868MHz
+
+sx126x:
+  - id: sx1262_radio
+    spi_id: xiao_spi
+    cs_pin: ${xiao_d4}
+    dio1_pin: ${xiao_d1}
+    rst_pin: ${xiao_d2}
+    busy_pin: ${xiao_d3}
+    hw_version: sx1262
+    rf_switch: true
+    tcxo_voltage: 1_8V
+    modulation: LORA
+    frequency: ${sx1262_frequency}
+
+switch:
+  - platform: gpio
+    id: sx1262_rf_sw1
+    pin: ${xiao_d5}
+    restore_mode: ALWAYS_ON
+    internal: true
+
+binary_sensor:
+  - platform: gpio
+    id: sx1262_button
+    name: "LoRa Button"
+    pin:
+      number: ${xiao_d0}
+      mode: INPUT_PULLUP
+      inverted: true
