@@ -1,0 +1,10 @@
+# expect: valid
+# assert-present: board: seeed_xiao_esp32s3
+# assert-present: esp32_camera
+# assert-present: pdm: true
+# assert-present: mode: octal
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-sense.yaml

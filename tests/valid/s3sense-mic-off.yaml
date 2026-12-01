@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: esp32_camera
+# assert-absent: i2s_audio
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32s3-sense.yaml
+    vars:
+      s3sense_mic_enabled: "false"

@@ -9,7 +9,7 @@ be unique across packages (design §6).
 | name | kind | owner | notes |
 |---|---|---|---|
 | `xiao_d0` … `xiao_d10` | substitution | `boards/*.yaml` | header pins; silkscreen name or raw GPIO (C5, S3 Plus) |
-| `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2) |
+| `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2, S3: a0–a5, a8–a10) |
 
 ## Ids and vars
 
@@ -18,3 +18,8 @@ be unique across packages (design §6).
 | `antenna` | substitution (var) | `boards/xiao-esp32c6.yaml` | `internal` \| `external` \| `switchable`, default `internal` |
 | `c6_rf_switch_power` | id (switch, internal) | `boards/xiao-esp32c6/rf-switch-power.yaml` | GPIO3 LOW = RF switch on |
 | `c6_antenna_external` | id (switch) | `boards/xiao-esp32c6/antenna-*.yaml` | GPIO14; named "External Antenna" only in `switchable` |
+| `s3sense_camera_enabled` | substitution (var) | `boards/xiao-esp32s3-sense.yaml` | default `"true"` |
+| `s3sense_mic_enabled` | substitution (var) | `boards/xiao-esp32s3-sense.yaml` | default `"true"` |
+| `s3sense_camera` | id (esp32_camera) | `boards/xiao-esp32s3-sense/camera.yaml` | "Camera" |
+| `s3sense_i2s` | id (i2s_audio) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM clock GPIO42 |
+| `s3sense_mic` | id (microphone) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM data GPIO41 |

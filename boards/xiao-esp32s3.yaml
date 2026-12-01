@@ -1,0 +1,52 @@
+# boards/xiao-esp32s3.yaml
+#
+# Seeed Studio XIAO ESP32-S3 — board package.
+#
+# Configures: the MCU (seeed_xiao_esp32s3, esp-idf) and the pin substitutions
+#   every esphome-xiao add-on uses. The consumer owns name, logger, api, ota, wifi.
+# Required buses: none
+# Exported ids: none
+# Vars: none
+# User LED: pin `LED` (GPIO21), active-low — use `inverted: true`.
+#
+# Pin substitutions (silkscreen name -> ESPHome pin name):
+#   xiao_d0..xiao_d10       -> D0..D10  (D0..D5=GPIO1..6, D6=GPIO43, D7=GPIO44,
+#                                         D8=GPIO7, D9=GPIO8, D10=GPIO9)
+#   xiao_a0..a5, a8..a10    -> A0..A5, A8..A10 (D6/D7 have no ADC)
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files: [boards/xiao-esp32s3.yaml]
+
+substitutions:
+  xiao_d0: D0
+  xiao_d1: D1
+  xiao_d2: D2
+  xiao_d3: D3
+  xiao_d4: D4
+  xiao_d5: D5
+  xiao_d6: D6
+  xiao_d7: D7
+  xiao_d8: D8
+  xiao_d9: D9
+  xiao_d10: D10
+  xiao_a0: A0
+  xiao_a1: A1
+  xiao_a2: A2
+  xiao_a3: A3
+  xiao_a4: A4
+  xiao_a5: A5
+  xiao_a8: A8
+  xiao_a9: A9
+  xiao_a10: A10
+
+esphome:
+  min_version: 2026.10.0
+
+esp32:
+  board: seeed_xiao_esp32s3
+  framework:
+    type: esp-idf

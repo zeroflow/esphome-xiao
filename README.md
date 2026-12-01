@@ -40,9 +40,9 @@ that are not listed there.
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
 | XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | 🟡 | hw on hand |
-| XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | ⚪ | |
+| XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | 🟡 | |
 | XIAO ESP32-S3 Plus | v1 | `boards/xiao-esp32s3-plus.yaml` | ⚪ | D11–D19; raw GPIO until upstream pin names ship |
-| XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | ⚪ | vars camera / mic; microSD not in v1 |
+| XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | 🟡 | vars camera / mic; microSD not in v1 |
 | XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟡 | hw on hand; var `antenna` |
 | XIAO ESP32-C5 | v1 | `boards/xiao-esp32c5.yaml` | ⚪ | raw GPIO until upstream pin names ship |
 | XIAO nRF52840 | later | – | – | ESPHome `nrf52` (Zephyr), BLE only, partial support |
@@ -74,7 +74,7 @@ that are not listed there.
 | CAN Bus Breakout Board | later | – | stackable | – | `mcp2515`, CS D7; INT pin unverified |
 | Grove Base | later | – | carrier | – | pin map only as image — verify |
 | Round Display | later | – | carrier | – | GC9A01 + touch (chip unclear) + RTC; pins unverified |
-| OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | ⚪ | covered by the camera var |
+| OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟡 | covered by the camera var |
 | 2.4GHz Rod Antenna | n/a | – | – | – | use with C6 `antenna: external` |
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | ⚪ | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
 | 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | ⚪ | data D0 |

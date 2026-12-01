@@ -1,0 +1,18 @@
+# Part of boards/xiao-esp32s3-sense.yaml — camera on the B2B connector.
+psram:
+  mode: octal
+  speed: 80MHz
+
+esp32_camera:
+  id: s3sense_camera
+  name: "Camera"
+  external_clock:
+    pin: GPIO10
+    frequency: 20MHz
+  i2c_pins:
+    sda: GPIO40
+    scl: GPIO39
+  data_pins: [GPIO15, GPIO17, GPIO18, GPIO16, GPIO14, GPIO12, GPIO11, GPIO48]
+  vsync_pin: GPIO38
+  href_pin: GPIO47
+  pixel_clock_pin: GPIO13

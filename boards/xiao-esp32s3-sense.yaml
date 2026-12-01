@@ -1,0 +1,38 @@
+# boards/xiao-esp32s3-sense.yaml
+#
+# Seeed Studio XIAO ESP32-S3 Sense — board package (S3 + camera/mic/SD board).
+#
+# Configures: everything from boards/xiao-esp32s3.yaml, plus the camera
+#   (OV2640 / OV3660 / OV5640, auto-detected) and the PDM microphone.
+#   The consumer owns name, logger, api, ota, wifi.
+# Required buses: none (the camera uses its own SCCB pins)
+# Exported ids:
+#   s3sense_camera  esp32_camera "Camera"   (+ octal PSRAM, which the camera needs)
+#   s3sense_i2s     i2s_audio bus (PDM clock GPIO42)
+#   s3sense_mic     microphone i2s_audio, PDM data GPIO41
+# Vars:
+#   s3sense_camera_enabled  "true" | "false"  (default "true")
+#   s3sense_mic_enabled     "true" | "false"  (default "true")
+# Not in v1: microSD (no ESPHome core component; CS GPIO21 is shared with the LED).
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - path: boards/xiao-esp32s3-sense.yaml
+#           vars: { s3sense_mic_enabled: "false" }
+
+substitutions:
+  s3sense_camera_enabled: "true"
+  s3sense_mic_enabled: "true"
+
+packages:
+  s3sense_base: !include xiao-esp32s3.yaml
+  s3sense_camera: !include
+    file: xiao-esp32s3-sense/camera.yaml
+    condition: ${s3sense_camera_enabled}
+  s3sense_mic: !include
+    file: xiao-esp32s3-sense/mic.yaml
+    condition: ${s3sense_mic_enabled}
