@@ -42,3 +42,10 @@ be unique across packages (design §6).
 | `leddrv_strip` | id (light) | `addons/led-driver.yaml` | "LED Strip", D0 |
 | `leddrv_button` | id (binary_sensor) | `addons/led-driver.yaml` | "Driver Button", D3 |
 | `leddrv_grove_strip` | id (light) | `addons/led-driver/grove-neopixel.yaml` | "Grove LED Strip", D5 |
+| `cobdrv_grove_mode` | substitution (var) | `addons/cob-led-driver.yaml` | `i2c` \| `none`, default `i2c` |
+| `cobdrv_out1`, `cobdrv_out2` | id (output gpio) | `addons/cob-led-driver.yaml` | D0, D1 |
+| `cobdrv_switch1`, `cobdrv_switch2` | id (switch) | `addons/cob-led-driver.yaml` | "COB Power 1/2" |
+| `cobdrv_pwm1` … `cobdrv_pwm4` | id (output ledc) | `addons/cob-led-driver.yaml` | D2, D3, D8, D9, inverted |
+| `cobdrv_light1` … `cobdrv_light4` | id (light) | `addons/cob-led-driver.yaml` | "COB 1" … "COB 4" |
+| `rs485_baud_rate` | substitution (var) | `addons/rs485.yaml` | default `"9600"` |
+| `rs485_uart` | id (uart) | `addons/rs485.yaml` | D4 TX / D5 RX |

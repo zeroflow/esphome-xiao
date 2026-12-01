@@ -1,0 +1,12 @@
+# expect: valid
+# assert-present: COB 4
+# assert-present: COB Power 2
+# assert-present: inverted: true
+# assert-present: id: xiao_i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  addon: !include
+    file: ../../addons/cob-led-driver.yaml

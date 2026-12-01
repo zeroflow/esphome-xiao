@@ -1,0 +1,11 @@
+# expect: invalid
+# expect-error: invalid_cobdrv_grove_mode_use_i2c_none
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  addon: !include
+    file: ../../addons/cob-led-driver.yaml
+    vars:
+      cobdrv_grove_mode: neopixel

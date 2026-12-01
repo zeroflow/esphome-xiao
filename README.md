@@ -76,13 +76,13 @@ that are not listed there.
 | Round Display | later | – | carrier | – | GC9A01 + touch (chip unclear) + RTC; pins unverified |
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟡 | covered by the camera var |
 | 2.4GHz Rod Antenna | n/a | – | – | – | use with C6 `antenna: external` |
-| COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | ⚪ | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
+| COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟡 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
 | 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | ⚪ | data D0 |
 | XIAO Starter Kit | n/a | – | – | – | Grove sensor bundle; candidate for a later `sensors/` |
 | ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | ⚪ | owns `xiao_spi` |
 | 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | ⚪ | D1 |
 | Bus Servo Driver Board | out | – | – | – | no ESPHome component for ST/SC servos |
-| RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | ⚪ | UART on D4/D5, DE D2 → no I2C |
+| RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | 🟡 | UART on D4/D5, DE D2 → no I2C |
 | 7-Pin Male Header | n/a | – | – | – | |
 | 2.4GHz FPC Antenna (nRF54L15) | n/a | – | – | – | |
 | Aluminum Heat Sink | n/a | – | – | – | |
