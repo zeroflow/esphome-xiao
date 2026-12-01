@@ -1,5 +1,5 @@
 # XIAO ESP32-C6 with the Wio-SX1262 edge-pin module: logs received LoRa packets and sends
-# one byte every 60 s (EU868).
+# one byte every 60 s (EU868, 868.1 MHz, 14 dBm).
 esphome:
   name: xiao-c6-wio-sx1262
 
@@ -12,7 +12,7 @@ packages:
       - buses/spi.yaml
       - path: addons/wio-sx1262.yaml
         vars:
-          sx1262_frequency: 868MHz
+          sx1262_frequency: 868.1MHz
 
 sx126x:
   - id: !extend sx1262_radio
@@ -26,9 +26,11 @@ sx126x:
 interval:
   - interval: 60s
     then:
+      - switch.turn_off: sx1262_rf_sw1  # RF_SW1 low for TX (see package header)
       - sx126x.send_packet:
           id: sx1262_radio
           data: [0x01]
+      - switch.turn_on: sx1262_rf_sw1
 
 logger:
 

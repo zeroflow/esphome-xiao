@@ -14,14 +14,23 @@
 #   sx1262_rf_sw1  switch (internal), RF_SW1 held high from boot
 #   sx1262_button  binary_sensor "LoRa Button" on D0
 # Vars:
-#   sx1262_frequency  default "868MHz" (EU868); e.g. "915MHz" for US915
+#   sx1262_frequency  default "868.1MHz" (EU868, inside the 868.0-868.6 MHz sub-band);
+#                     e.g. "915MHz" for US915. pa_power is 14 dBm (EU limit) — raise it via
+#                     !extend where your region allows. Duty-cycle limits are yours to keep.
 # Hardware notes (not verified on hardware yet):
-#   - RF_SW1 is held high statically. Meshtastic toggles it per RX/TX; ESPHome's sx126x has
-#     no RX-enable pin. If TX or RX range is poor, this is the first suspect.
-#   - Button polarity (active-low assumed).
+#   - RF_SW1: Seeed's reference (Meshtastic, RadioLib RXEN) drives it HIGH in RX and LOW
+#     in TX. ESPHome's sx126x has no RX-enable pin, so the package holds it high (RX, the
+#     idle state) and you switch it low around each transmit — send_packet blocks until
+#     TX is done:
+#       - switch.turn_off: sx1262_rf_sw1
+#       - sx126x.send_packet: {id: sx1262_radio, data: [0x01]}
+#       - switch.turn_on: sx1262_rf_sw1
+#   - Button polarity (active-low assumed). On the C3, D0 is strapping pin GPIO2 — do not
+#     hold the button during reset.
 # Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
 # Pin map: D0 button · D1 DIO1 · D2 RST · D3 BUSY · D4 NSS · D5 RF_SW1 · D8 SCK · D9 MISO ·
-#   D10 MOSI — D4/D5 are taken, so no I2C.
+#   D10 MOSI — D4/D5 are taken, so no I2C (buses/i2c.yaml or an I2C carrier fails ESPHome's
+#   pin check).
 #
 # Import:
 #   packages:
@@ -35,7 +44,7 @@
 #           vars: { sx1262_frequency: 868MHz }
 
 substitutions:
-  sx1262_frequency: 868MHz
+  sx1262_frequency: 868.1MHz
 
 sx126x:
   - id: sx1262_radio
@@ -49,6 +58,7 @@ sx126x:
     tcxo_voltage: 1_8V
     modulation: LORA
     frequency: ${sx1262_frequency}
+    pa_power: 14  # dBm; EU 868.0-868.6 MHz allows 25 mW ERP
 
 switch:
   - platform: gpio

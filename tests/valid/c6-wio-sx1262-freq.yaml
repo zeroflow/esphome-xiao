@@ -1,5 +1,5 @@
 # expect: valid
-# assert-present: frequency: 915
+# assert-present: frequency: 915000000
 esphome:
   name: t
 

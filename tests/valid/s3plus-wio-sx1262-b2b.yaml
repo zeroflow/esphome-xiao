@@ -1,7 +1,8 @@
 # expect: valid
 # assert-present: hw_version: sx1262
 # assert-present: restore_mode: ALWAYS_ON
-# assert-present: frequency: 868
+# assert-present: frequency: 868100000
+# assert-present: pa_power: 14
 # assert-absent: LoRa Button
 esphome:
   name: t

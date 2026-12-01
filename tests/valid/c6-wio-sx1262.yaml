@@ -4,7 +4,8 @@
 # assert-present: rf_switch: true
 # assert-present: restore_mode: ALWAYS_ON
 # assert-present: LoRa Button
-# assert-present: frequency: 868
+# assert-present: frequency: 868100000
+# assert-present: pa_power: 14
 esphome:
   name: t
 

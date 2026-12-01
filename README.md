@@ -156,9 +156,9 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | 7.5" ePaper Panel | phase 2 | – | 📅 | C3 |
 | TRMNL 7.5" DIY Kit | phase 2 | – | 📅 | S3 Plus |
 | reTerminal E1001–E1004 | phase 2 | – | 📅 | Seeed has official cookbooks |
-| 24GHz mmWave kit (battery, deep sleep) | seeed | – | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao_24ghz_mmwave) — C6, UART D6/D7, radar power D8; not the same as `addons/mmwave-24ghz.yaml` |
-| Seeed Studio IoT Button V1/V2 | seeed | – | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-iot-button) — C6 inside |
-| Wio-SX1262 for XIAO (LoRa) | v1.1 | `addons/wio-sx1262.yaml` (edge-pin module) · `addons/wio-sx1262-b2b.yaml` (B2B kit, S3 Plus only) | stackable | 🟡 | uses `xiao_spi`; `sx126x`, var `sx1262_frequency` (868MHz); RF_SW1 held high — unverified |
+| 24GHz mmWave kit (battery, deep sleep) | seeed | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao_24ghz_mmwave) — C6, UART D6/D7, radar power D8; not the same as `addons/mmwave-24ghz.yaml` |
+| Seeed Studio IoT Button V1/V2 | seeed | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-iot-button) — C6 inside |
+| Wio-SX1262 for XIAO (LoRa) | v1.1 | `addons/wio-sx1262.yaml` (edge-pin module) · `addons/wio-sx1262-b2b.yaml` (B2B kit, S3 Plus only) | 🟡 | uses `xiao_spi`; `sx126x`, var `sx1262_frequency` (868.1MHz, 14 dBm); RF_SW1 high = RX, switch low around TX — unverified |
 | Logger HAT (third party) | later | – | ⏳ | SHT40, BH1750, PCF8563 |
 
 ### Buses
