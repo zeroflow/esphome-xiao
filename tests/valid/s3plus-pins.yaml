@@ -1,0 +1,19 @@
+# expect: valid
+# assert-present: board: seeed_xiao_esp32_s3_plus
+# assert-present: number: 10
+# assert-present: number: 11
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-plus.yaml
+
+binary_sensor:
+  - platform: gpio
+    pin: ${xiao_d16}
+    name: d16
+
+output:
+  - platform: gpio
+    pin: ${xiao_d19}
+    id: out_d19

@@ -1,0 +1,48 @@
+# boards/xiao-esp32c5.yaml
+#
+# Seeed Studio XIAO ESP32-C5 — board package.
+#
+# Configures: the MCU (seeed_xiao_esp32c5, esp-idf) and the pin substitutions
+#   every esphome-xiao add-on uses. The consumer owns name, logger, api, ota, wifi.
+# Required buses: none
+# Exported ids: none
+# Vars: none
+# Board pins (no entity in v1): user LED GPIO27, BOOT GPIO28,
+#   battery voltage ADC GPIO6 (measurement enabled by GPIO26).
+#
+# Pin substitutions are raw GPIO numbers: ESPHome has no pin names for this board
+# yet. Switch them to silkscreen names (D0..D10, A0) once ESPHome ships them
+# (upstream PR "[esp32] Pin names for Seeed XIAO ESP32-C5 and ESP32-S3 Plus").
+#   xiao_d0=GPIO1  xiao_d1=GPIO0  xiao_d2=GPIO25 xiao_d3=GPIO7  xiao_d4=GPIO23 (SDA)
+#   xiao_d5=GPIO24 (SCL)  xiao_d6=GPIO11 (TX)  xiao_d7=GPIO12 (RX)
+#   xiao_d8=GPIO8 (SCK)   xiao_d9=GPIO9 (MISO) xiao_d10=GPIO10 (MOSI)
+#   xiao_a0=GPIO1 (only D0 has an ADC on the silkscreen)
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files: [boards/xiao-esp32c5.yaml]
+
+substitutions:
+  xiao_d0: "1"
+  xiao_d1: "0"
+  xiao_d2: "25"
+  xiao_d3: "7"
+  xiao_d4: "23"
+  xiao_d5: "24"
+  xiao_d6: "11"
+  xiao_d7: "12"
+  xiao_d8: "8"
+  xiao_d9: "9"
+  xiao_d10: "10"
+  xiao_a0: "1"
+
+esphome:
+  min_version: 2026.10.0
+
+esp32:
+  board: seeed_xiao_esp32c5
+  framework:
+    type: esp-idf

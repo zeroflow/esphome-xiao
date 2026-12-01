@@ -9,7 +9,8 @@ be unique across packages (design §6).
 | name | kind | owner | notes |
 |---|---|---|---|
 | `xiao_d0` … `xiao_d10` | substitution | `boards/*.yaml` | header pins; silkscreen name or raw GPIO (C5, S3 Plus) |
-| `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2, S3: a0–a5, a8–a10) |
+| `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2, S3 / S3 Plus: a0–a5, a8–a10, C5: a0) |
+| `xiao_d11` … `xiao_d19` | substitution | `boards/xiao-esp32s3-plus.yaml` | S3 Plus back pads only |
 
 ## Ids and vars
 
