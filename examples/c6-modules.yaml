@@ -7,7 +7,7 @@ esphome:
 packages:
   xiao:
     url: https://github.com/zeroflow/esphome-xiao
-    ref: claude/main
+    ref: v1.0.0
     files:
       - boards/xiao-esp32c6.yaml
       - buses/i2c.yaml

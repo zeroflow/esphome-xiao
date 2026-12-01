@@ -5,7 +5,7 @@ esphome:
 packages:
   xiao:
     url: https://github.com/zeroflow/esphome-xiao
-    ref: claude/main
+    ref: v1.0.0
     files:
       - path: boards/xiao-esp32s3-sense.yaml
         vars:

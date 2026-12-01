@@ -4,7 +4,7 @@ Composable [ESPHome](https://esphome.io) packages for Seeed Studio XIAO boards
 and add-ons: pick a board, pick a carrier or modules, set a few vars.
 
 > Community project, not affiliated with Seeed Studio.
-> Status: **pre-v1** — the matrix below is also the progress tracker.
+> Status: **v1.0.0** — the matrix below is also the progress tracker.
 > Design: [`docs/superpowers/specs/2026-12-01-esphome-xiao-design.md`](docs/superpowers/specs/2026-12-01-esphome-xiao-design.md).
 
 ## Usage
