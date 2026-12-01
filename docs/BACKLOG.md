@@ -36,7 +36,9 @@ current Sense base boards look like Plus boards).
 - wifi-airquality migrates to esphome-xiao after v1.0.0 (id renames: `bus_a` → `xiao_i2c`, `oled` →
   `expbase_oled`, `aqi_strip` → `leddrv_strip`/`leddrv_grove_strip`, …).
 - Two board packages imported together are not detected — by design: two boards cannot be combined physically, so no guard (decided 2026-12-01; a guard via marker substitutions would work without a runtime component).
-- Phase 2: gadgets / kits under `kits/`.
+- Phase 2: gadgets / kits under `kits/` — only where Seeed has no config of its own. Kits with a Seeed config in
+  `Seeed-Studio/xiao-esphome-projects` are linked from the README (scope `seeed`), no package (decided 2026-12-01).
+  Seeed's repo is GPL-3.0: take facts (pins), never copy YAML into this MIT repo.
 
 ## Grove sensors (decided 2026-12-01, scheduled for later)
 - **No sensor packages.** Sensors go into a few themed `examples/` (about 5–6: air quality, climate/temperature,

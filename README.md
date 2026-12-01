@@ -59,11 +59,13 @@ Structure follows the [Seeed XIAO product catalog](https://www.seeedstudio.com/x
 that are not listed there.
 
 **Scope:** `v1` first release · `v1.1` second release · `later` planned, blocked on something (see notes) ·
-`phase 2` gadgets/kits · `n/a` passive accessory, nothing to configure ·
+`phase 2` gadgets/kits · `seeed` finished product covered by Seeed's own config in
+[Seeed-Studio/xiao-esphome-projects](https://github.com/Seeed-Studio/xiao-esphome-projects), no package planned ·
+`n/a` passive accessory, nothing to configure ·
 `never` not possible with ESPHome (no platform, no radio, no component) — not planned.
 
 **Status:** ⚪ planned for v1 · 🟡 compiles · 🟢 hw-tested (board) ·
-⏳ later · 📅 phase 2 · ⚫ never · ➖ nothing to configure
+⏳ later · 📅 phase 2 · 🔗 Seeed config (linked) · ⚫ never · ➖ nothing to configure
 
 ### Dev boards (23)
 
@@ -128,22 +130,22 @@ Add-ons work on every v1 board unless the notes say otherwise.
 |---|---|---|---|
 | 1.47" IPS Touch Display (ESP32-S3) | phase 2 | 📅 | JD9853A has no ESPHome driver; pin table vs. sample code mismatch |
 | 1.47" IPS Touch Display (nRF52840) | later | ⏳ | after the nRF52840 boards; JD9853A has no ESPHome driver |
-| 60GHz mmWave Breathing/Heartbeat MR60BHA2 | phase 2 | 📅 | `seeed_mr60bha2`, C6 |
-| Smart IR Mate | phase 2 | 📅 | C3, remote_transmitter/receiver; reset/LED pin conflicts to verify |
+| 60GHz mmWave Breathing/Heartbeat MR60BHA2 | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-mr60bha2-kit) — `seeed_mr60bha2`, C6 |
+| Smart IR Mate | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao_smart_ir_mate) — C3, remote_transmitter/receiver |
 | 1.14" IPS Display (ESP32-S3) | phase 2 | 📅 | S3 Plus; driver to identify |
 | Vision AI Camera | phase 2 | 📅 | RS485 chaining; to investigate |
-| 6-Channel Wi-Fi 5V DC Relay | phase 2 | 📅 | C6 |
+| 6-Channel Wi-Fi 5V DC Relay | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-6-channel-relay) — C6 |
 | W5500 Ethernet Adapter (PoE) | v1 | 🟡 | pulled into v1 as `addons/w5500.yaml`; S3 Plus |
-| Soil Sensor | phase 2 | 📅 | C6, ADC + deep sleep |
-| 60GHz mmWave Fall Detection MR60FDA2 | phase 2 | 📅 | `seeed_mr60fda2`, C6 |
+| Soil Sensor | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao-soil-moisture-monitor) — C6, ADC + deep sleep |
+| 60GHz mmWave Fall Detection MR60FDA2 | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-mr60fda2-kit) — `seeed_mr60fda2`, C6 |
 | 0.96" IPS Display (ESP32-S3) | phase 2 | 📅 | S3 Plus; driver to identify |
 | XIAO Debug Mate | never | ⚫ | debug probe, not an ESPHome target |
 | 1.14" IPS Display (nRF52840) | later | ⏳ | after the nRF52840 boards |
 | MIDI Synthesizer | never | ⚫ | no ESPHome component |
-| 2-Channel Wi-Fi AC Relay | phase 2 | 📅 | C3, `bl0942` |
+| 2-Channel Wi-Fi AC Relay | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-2-channel-relay) — C3, `bl0942` |
 | 0.96" IPS Display (nRF52840) | later | ⏳ | after the nRF52840 boards |
 | Bus Servo Adapter | never | ⚫ | no ESPHome component |
-| 2-Channel AC Wi-Fi Energy Meter | phase 2 | 📅 | C6, `bl0939` |
+| 2-Channel AC Wi-Fi Energy Meter | seeed | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao_2_channel_wifi_ac_energy_meter) — C6, `bl0939` |
 
 ### Not on the catalog page
 
@@ -154,6 +156,8 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | 7.5" ePaper Panel | phase 2 | – | 📅 | C3 |
 | TRMNL 7.5" DIY Kit | phase 2 | – | 📅 | S3 Plus |
 | reTerminal E1001–E1004 | phase 2 | – | 📅 | Seeed has official cookbooks |
+| 24GHz mmWave kit (battery, deep sleep) | seeed | – | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/xiao_24ghz_mmwave) — C6, UART D6/D7, radar power D8; not the same as `addons/mmwave-24ghz.yaml` |
+| Seeed Studio IoT Button V1/V2 | seeed | – | – | 🔗 | [Seeed YAML](https://github.com/Seeed-Studio/xiao-esphome-projects/tree/main/projects/seeedstudio-iot-button) — C6 inside |
 | Wio-SX1262 kit | later | – | ⏳ | pins confirmed from Seeed schematics (B2B kit + edge-pin module); RF_SW1 handling needs a hardware test |
 | Logger HAT (third party) | later | – | ⏳ | SHT40, BH1750, PCF8563 |
 

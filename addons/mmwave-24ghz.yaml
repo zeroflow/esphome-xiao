@@ -17,7 +17,7 @@
 # Vars:
 #   mmwave_presence_enabled  "true" (default) | "false"
 # Not this package: Seeed's battery mmWave deep-sleep kit (UART D6/D7, radar power D8) —
-#   a separate product, planned for phase 2 under kits/.
+#   a separate product with its own Seeed config (Seeed-Studio/xiao-esphome-projects).
 # Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
 # Pin map: D2 RX · D3 TX
 #
