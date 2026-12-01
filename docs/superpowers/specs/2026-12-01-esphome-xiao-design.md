@@ -206,8 +206,8 @@ Pin sources: `docs/research/2026-12-01-xiao-catalog.md`.
 Tables follow the Seeed catalog (dev boards / add-ons / gadgets / not listed /
 buses), one row per product: Product, Scope, Package, (Type), Status, Notes.
 
-Status levels (ascending): ⚪ planned · 🟡 config-valid (`esphome config` in CI) ·
-🟠 compiles · 🟢 hw-tested on <board>. Add-ons are tested on every v1 board, so
+Status levels (ascending): ⚪ planned · 🟡 compiles (config-valid is checked in CI
+but not shown) · 🟢 hw-tested on <board>; ⏳ later · 📅 phase 2 · ⚫ never · ➖ n/a. Add-ons are tested on every v1 board, so
 there is no per-board column; board restrictions (EE0x, W5500: S3 Plus only) are
 in Notes. Kept by hand; `scripts/validate.py` fails if a package under `boards/`,
 `addons/` or `buses/` is missing from the README.
