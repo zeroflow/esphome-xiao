@@ -59,3 +59,4 @@ be unique across packages (design §6).
 | `epd_busy_inverted` | substitution (var) | same | default `"true"` |
 | `epd_display` | id (display) | same | waveshare_epaper, `update_interval: never` |
 | `xiao_spi` (ePaper) | id (spi) | same | declared by the ePaper carriers without MISO |
+| `w5500_eth` | id (ethernet) | `addons/w5500.yaml` | S3 Plus only |

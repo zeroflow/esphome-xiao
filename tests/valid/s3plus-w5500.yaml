@@ -1,0 +1,10 @@
+# expect: valid
+# assert-present: type: W5500
+# assert-present: interrupt_pin: 10
+# assert-present: cs_pin: 2
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-plus.yaml
+  eth: !include ../../addons/w5500.yaml

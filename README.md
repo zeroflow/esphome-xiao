@@ -101,7 +101,7 @@ that are not listed there.
 | 1.14" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
 | Vision AI Camera | phase 2 | – | RS485 chaining; to investigate |
 | 6-Channel Wi-Fi 5V DC Relay | phase 2 | – | C6 |
-| W5500 Ethernet Adapter (PoE) | v1 | ⚪ | pulled into v1 as `addons/w5500.yaml`; S3 Plus |
+| W5500 Ethernet Adapter (PoE) | v1 | 🟡 | pulled into v1 as `addons/w5500.yaml`; S3 Plus |
 | Soil Sensor | phase 2 | – | C6, ADC + deep sleep |
 | 60GHz mmWave Fall Detection MR60FDA2 | phase 2 | – | `seeed_mr60fda2`, C6 |
 | 0.96" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
