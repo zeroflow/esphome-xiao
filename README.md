@@ -62,7 +62,8 @@ that are not listed there.
 `phase 2` gadgets/kits · `n/a` passive accessory, nothing to configure ·
 `never` not possible with ESPHome (no platform, no radio, no component) — not planned.
 
-**Status:** ⚪ planned · 🟡 config-valid · 🟠 compiles · 🟢 hw-tested (board) · – not applicable
+**Status:** ⚪ planned for v1 · 🟡 config-valid · 🟠 compiles · 🟢 hw-tested (board) ·
+⏳ later · 📅 phase 2 · ⛔ never · ➖ nothing to configure
 
 ### Dev boards (23)
 
@@ -74,23 +75,23 @@ that are not listed there.
 | XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | 🟠 | vars camera / mic; microSD not in v1 |
 | XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟠 | hw on hand; var `antenna` |
 | XIAO ESP32-C5 | v1 | `boards/xiao-esp32c5.yaml` | 🟠 | raw GPIO until upstream pin names ship |
-| XIAO nRF52840 | later | – | – | ESPHome `nrf52` (Zephyr), BLE only, partial support |
-| XIAO nRF52840 Plus | later | – | – | as nRF52840; board id unverified |
-| XIAO nRF52840 Sense | later | – | – | as nRF52840, + IMU + mic |
-| XIAO nRF52840 Sense Plus | later | – | – | as nRF52840 Plus |
-| XIAO nRF54L15 | later | – | – | ESPHome `dev` only |
-| XIAO nRF54L15 Sense | later | – | – | ESPHome `dev` only |
-| XIAO nRF54LM20A | later | – | – | ESPHome `dev` only |
-| XIAO nRF54LM20A Sense | later | – | – | ESPHome `dev` only |
-| XIAO RP2040 | never | – | – | ESPHome `rp2040` works, but no radio → no API/Wi-Fi |
-| XIAO RP2040 Plus | never | – | – | as RP2040 |
-| XIAO RP2350 | never | – | – | as RP2040 |
-| XIAO MG24 | never | – | – | no ESPHome platform (EFR32) |
-| XIAO MG24 Sense | never | – | – | no ESPHome platform |
-| XIAO SAMD21 | never | – | – | no ESPHome platform |
-| XIAO SAMD21 Plus | never | – | – | no ESPHome platform |
-| XIAO RA4M1 | never | – | – | no ESPHome platform |
-| XIAO STM32C5 | never | – | – | no ESPHome platform |
+| XIAO nRF52840 | later | – | ⏳ | ESPHome `nrf52` (Zephyr), BLE only, partial support |
+| XIAO nRF52840 Plus | later | – | ⏳ | as nRF52840; board id unverified |
+| XIAO nRF52840 Sense | later | – | ⏳ | as nRF52840, + IMU + mic |
+| XIAO nRF52840 Sense Plus | later | – | ⏳ | as nRF52840 Plus |
+| XIAO nRF54L15 | later | – | ⏳ | ESPHome `dev` only |
+| XIAO nRF54L15 Sense | later | – | ⏳ | ESPHome `dev` only |
+| XIAO nRF54LM20A | later | – | ⏳ | ESPHome `dev` only |
+| XIAO nRF54LM20A Sense | later | – | ⏳ | ESPHome `dev` only |
+| XIAO RP2040 | never | – | ⛔ | ESPHome `rp2040` works, but no radio → no API/Wi-Fi |
+| XIAO RP2040 Plus | never | – | ⛔ | as RP2040 |
+| XIAO RP2350 | never | – | ⛔ | as RP2040 |
+| XIAO MG24 | never | – | ⛔ | no ESPHome platform (EFR32) |
+| XIAO MG24 Sense | never | – | ⛔ | no ESPHome platform |
+| XIAO SAMD21 | never | – | ⛔ | no ESPHome platform |
+| XIAO SAMD21 Plus | never | – | ⛔ | no ESPHome platform |
+| XIAO RA4M1 | never | – | ⛔ | no ESPHome platform |
+| XIAO STM32C5 | never | – | ⛔ | no ESPHome platform |
 
 ### Add-ons (22)
 
@@ -100,49 +101,49 @@ Add-ons work on every v1 board unless the notes say otherwise.
 |---|---|---|---|---|---|
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | 🟠 | own UART D6/D7, `gps` |
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟠 | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
-| 24GHz mmWave Human Static Presence Module | later | – | stackable | – | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
+| 24GHz mmWave Human Static Presence Module | later | – | stackable | ⏳ | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟠 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
-| CAN Bus Breakout Board | later | – | stackable | – | `mcp2515`, CS D7; INT pin unverified |
-| Grove Base | later | – | carrier | – | pin map only as image — verify |
-| Round Display | later | – | carrier | – | GC9A01 + touch (chip unclear) + RTC; pins unverified |
+| CAN Bus Breakout Board | later | – | stackable | ⏳ | `mcp2515`, CS D7; INT pin unverified |
+| Grove Base | later | – | carrier | ⏳ | pin map only as image — verify |
+| Round Display | later | – | carrier | ⏳ | GC9A01 + touch (chip unclear) + RTC; pins unverified |
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟠 | covered by the camera var |
-| 2.4GHz Rod Antenna | n/a | – | – | – | use with C6 `antenna: external` |
+| 2.4GHz Rod Antenna | n/a | – | – | ➖ | use with C6 `antenna: external` |
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟠 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
 | 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | 🟠 | data D0 |
-| XIAO Starter Kit | n/a | – | – | – | Grove sensor bundle; candidate for a later `sensors/` |
+| XIAO Starter Kit | n/a | – | – | ➖ | Grove sensor bundle; candidate for a later `sensors/` |
 | ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | 🟠 | owns `xiao_spi` |
 | 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | 🟠 | D1 |
-| Bus Servo Driver Board | never | – | – | – | no ESPHome component for ST/SC servos |
+| Bus Servo Driver Board | never | – | – | ⛔ | no ESPHome component for ST/SC servos |
 | RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | 🟠 | UART on D4/D5, DE D2 → no I2C |
-| 7-Pin Male Header | n/a | – | – | – | |
-| 2.4GHz FPC Antenna (nRF54L15) | n/a | – | – | – | |
-| Aluminum Heat Sink | n/a | – | – | – | |
-| Acrylic Case for Expansion Base | n/a | – | – | – | |
-| Machine Learning Practical Class Kit | n/a | – | – | – | course kit |
-| XIAO IMU (LSM6DS3) Kit | later | – | – | – | S3 Sense + IMU + OLED; `lsm6ds` exists, pins to verify |
+| 7-Pin Male Header | n/a | – | – | ➖ |  |
+| 2.4GHz FPC Antenna (nRF54L15) | n/a | – | – | ➖ |  |
+| Aluminum Heat Sink | n/a | – | – | ➖ |  |
+| Acrylic Case for Expansion Base | n/a | – | – | ➖ |  |
+| Machine Learning Practical Class Kit | n/a | – | – | ➖ | course kit |
+| XIAO IMU (LSM6DS3) Kit | later | – | – | ⏳ | S3 Sense + IMU + OLED; `lsm6ds` exists, pins to verify |
 
 ### Gadgets (18) — phase 2
 
 | Product | Scope | Status | Notes |
 |---|---|---|---|
-| 1.47" IPS Touch Display (ESP32-S3) | phase 2 | – | JD9853A has no ESPHome driver; pin table vs. sample code mismatch |
-| 1.47" IPS Touch Display (nRF52840) | later | – | after the nRF52840 boards; JD9853A has no ESPHome driver |
-| 60GHz mmWave Breathing/Heartbeat MR60BHA2 | phase 2 | – | `seeed_mr60bha2`, C6 |
-| Smart IR Mate | phase 2 | – | C3, remote_transmitter/receiver; reset/LED pin conflicts to verify |
-| 1.14" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
-| Vision AI Camera | phase 2 | – | RS485 chaining; to investigate |
-| 6-Channel Wi-Fi 5V DC Relay | phase 2 | – | C6 |
+| 1.47" IPS Touch Display (ESP32-S3) | phase 2 | 📅 | JD9853A has no ESPHome driver; pin table vs. sample code mismatch |
+| 1.47" IPS Touch Display (nRF52840) | later | ⏳ | after the nRF52840 boards; JD9853A has no ESPHome driver |
+| 60GHz mmWave Breathing/Heartbeat MR60BHA2 | phase 2 | 📅 | `seeed_mr60bha2`, C6 |
+| Smart IR Mate | phase 2 | 📅 | C3, remote_transmitter/receiver; reset/LED pin conflicts to verify |
+| 1.14" IPS Display (ESP32-S3) | phase 2 | 📅 | S3 Plus; driver to identify |
+| Vision AI Camera | phase 2 | 📅 | RS485 chaining; to investigate |
+| 6-Channel Wi-Fi 5V DC Relay | phase 2 | 📅 | C6 |
 | W5500 Ethernet Adapter (PoE) | v1 | 🟠 | pulled into v1 as `addons/w5500.yaml`; S3 Plus |
-| Soil Sensor | phase 2 | – | C6, ADC + deep sleep |
-| 60GHz mmWave Fall Detection MR60FDA2 | phase 2 | – | `seeed_mr60fda2`, C6 |
-| 0.96" IPS Display (ESP32-S3) | phase 2 | – | S3 Plus; driver to identify |
-| XIAO Debug Mate | never | – | debug probe, not an ESPHome target |
-| 1.14" IPS Display (nRF52840) | later | – | after the nRF52840 boards |
-| MIDI Synthesizer | never | – | no ESPHome component |
-| 2-Channel Wi-Fi AC Relay | phase 2 | – | C3, `bl0942` |
-| 0.96" IPS Display (nRF52840) | later | – | after the nRF52840 boards |
-| Bus Servo Adapter | never | – | no ESPHome component |
-| 2-Channel AC Wi-Fi Energy Meter | phase 2 | – | C6, `bl0939` |
+| Soil Sensor | phase 2 | 📅 | C6, ADC + deep sleep |
+| 60GHz mmWave Fall Detection MR60FDA2 | phase 2 | 📅 | `seeed_mr60fda2`, C6 |
+| 0.96" IPS Display (ESP32-S3) | phase 2 | 📅 | S3 Plus; driver to identify |
+| XIAO Debug Mate | never | ⛔ | debug probe, not an ESPHome target |
+| 1.14" IPS Display (nRF52840) | later | ⏳ | after the nRF52840 boards |
+| MIDI Synthesizer | never | ⛔ | no ESPHome component |
+| 2-Channel Wi-Fi AC Relay | phase 2 | 📅 | C3, `bl0942` |
+| 0.96" IPS Display (nRF52840) | later | ⏳ | after the nRF52840 boards |
+| Bus Servo Adapter | never | ⛔ | no ESPHome component |
+| 2-Channel AC Wi-Fi Energy Meter | phase 2 | 📅 | C6, `bl0939` |
 
 ### Not on the catalog page
 
@@ -150,11 +151,11 @@ Add-ons work on every v1 board unless the notes say otherwise.
 |---|---|---|---|---|
 | IO Expander (MCP23017) | v1 | `addons/io-expander.yaml` | 🟠 | uses `xiao_i2c` |
 | ePaper Display Board EE02–EE05 | v1 | `addons/epaper-ee0x.yaml` | 🟠 | S3 Plus only |
-| 7.5" ePaper Panel | phase 2 | – | – | C3 |
-| TRMNL 7.5" DIY Kit | phase 2 | – | – | S3 Plus |
-| reTerminal E1001–E1004 | phase 2 | – | – | Seeed has official cookbooks |
-| Wio-SX1262 kit | later | – | – | `sx126x`; pins from third-party sources only |
-| Logger HAT (third party) | later | – | – | SHT40, BH1750, PCF8563 |
+| 7.5" ePaper Panel | phase 2 | – | 📅 | C3 |
+| TRMNL 7.5" DIY Kit | phase 2 | – | 📅 | S3 Plus |
+| reTerminal E1001–E1004 | phase 2 | – | 📅 | Seeed has official cookbooks |
+| Wio-SX1262 kit | later | – | ⏳ | `sx126x`; pins from third-party sources only |
+| Logger HAT (third party) | later | – | ⏳ | SHT40, BH1750, PCF8563 |
 
 ### Buses
 
