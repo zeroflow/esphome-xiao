@@ -36,3 +36,9 @@ be unique across packages (design §6).
 | `expbase_buzzer_out` | id (output) | `addons/expansion-base/buzzer.yaml` | ledc D3 |
 | `expbase_buzzer` | id (rtttl) | `addons/expansion-base/buzzer.yaml` | |
 | `expbase_button` | id (binary_sensor) | `addons/expansion-base/button.yaml` | "User Button", D1 |
+| `leddrv_led_count` | substitution (var) | `addons/led-driver.yaml` | default `"10"` |
+| `leddrv_grove_mode` | substitution (var) | `addons/led-driver.yaml` | `i2c` \| `neopixel` \| `none`, default `i2c` |
+| `leddrv_grove_led_count` | substitution (var) | `addons/led-driver.yaml` | default `"10"` |
+| `leddrv_strip` | id (light) | `addons/led-driver.yaml` | "LED Strip", D0 |
+| `leddrv_button` | id (binary_sensor) | `addons/led-driver.yaml` | "Driver Button", D3 |
+| `leddrv_grove_strip` | id (light) | `addons/led-driver/grove-neopixel.yaml` | "Grove LED Strip", D5 |

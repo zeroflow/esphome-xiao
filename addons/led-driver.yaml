@@ -1,0 +1,69 @@
+# addons/led-driver.yaml
+#
+# Seeed Studio LED Driver Board for XIAO — carrier board.
+#
+# Configures: the addressable LED strip on the terminal block (5 V / 12 V WS2812-type),
+#   the user button, and the Grove connector in one of three modes.
+# Bus: OWNS xiao_i2c when leddrv_grove_mode is "i2c" — do not import buses/i2c.yaml
+#   as well. In "neopixel" mode D5 drives a second strip; in "none" D4/D5 are free.
+# Exported ids:
+#   leddrv_strip        light esp32_rmt_led_strip "LED Strip" on D0 (A0)
+#   leddrv_button       binary_sensor "Driver Button" on D3
+#   xiao_i2c            i2c bus D4/D5                       [grove_mode i2c]
+#   leddrv_grove_strip  light "Grove LED Strip" on D5       [grove_mode neopixel]
+# Vars:
+#   leddrv_led_count        LEDs on the terminal-block strip (default "10")
+#   leddrv_grove_mode       i2c | neopixel | none (default i2c)
+#   leddrv_grove_led_count  LEDs on the Grove strip (default "10")
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D0 strip data · D3 button · D4/D5 Grove (SDA/SCL, or D5 = strip data)
+#
+# Add effects without forking:
+#   light:
+#     - id: !extend leddrv_strip
+#       effects:
+#         - addressable_rainbow:
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c3.yaml
+#         - path: addons/led-driver.yaml
+#           vars: { leddrv_led_count: "30", leddrv_grove_mode: neopixel }
+
+substitutions:
+  leddrv_led_count: "10"
+  leddrv_grove_mode: i2c
+  leddrv_grove_led_count: "10"
+
+packages:
+  leddrv_grove_i2c: !include
+    file: ../buses/i2c.yaml
+    condition: ${ leddrv_grove_mode == 'i2c' }
+  leddrv_grove_neopixel: !include
+    file: led-driver/grove-neopixel.yaml
+    condition: ${ leddrv_grove_mode == 'neopixel' }
+  leddrv_grove_invalid: !include
+    file: _invalid/leddrv_grove_mode.yaml
+    condition: ${ leddrv_grove_mode not in ['i2c', 'neopixel', 'none'] }
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: leddrv_strip
+    name: "LED Strip"
+    pin: ${xiao_d0}
+    num_leds: ${leddrv_led_count}
+    chipset: WS2812
+    rgb_order: GRB
+
+binary_sensor:
+  - platform: gpio
+    id: leddrv_button
+    name: "Driver Button"
+    pin:
+      number: ${xiao_d3}
+      mode: INPUT_PULLUP
+      inverted: true

@@ -68,7 +68,7 @@ that are not listed there.
 | Product | Scope | Package | Type | Status | Notes |
 |---|---|---|---|---|---|
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | ⚪ | own UART D6/D7, `gps` |
-| LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | ⚪ | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
+| LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟡 | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
 | 24GHz mmWave Human Static Presence Module | later | – | stackable | – | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟡 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
 | CAN Bus Breakout Board | later | – | stackable | – | `mcp2515`, CS D7; INT pin unverified |

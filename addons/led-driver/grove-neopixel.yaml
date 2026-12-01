@@ -1,0 +1,9 @@
+# Part of addons/led-driver.yaml — leddrv_grove_mode: neopixel (D5 = strip data).
+light:
+  - platform: esp32_rmt_led_strip
+    id: leddrv_grove_strip
+    name: "Grove LED Strip"
+    pin: ${xiao_d5}
+    num_leds: ${leddrv_grove_led_count}
+    chipset: WS2812
+    rgb_order: GRB

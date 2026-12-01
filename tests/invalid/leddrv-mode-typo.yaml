@@ -1,0 +1,11 @@
+# expect: invalid
+# expect-error: invalid_leddrv_grove_mode_use_i2c_neopixel_none
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml
+    vars:
+      leddrv_grove_mode: i2C

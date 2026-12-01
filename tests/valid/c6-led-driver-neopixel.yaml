@@ -1,0 +1,14 @@
+# expect: valid
+# assert-present: Grove LED Strip
+# assert-present: num_leds: 8
+# assert-absent: xiao_i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  leddrv: !include
+    file: ../../addons/led-driver.yaml
+    vars:
+      leddrv_grove_mode: neopixel
+      leddrv_grove_led_count: "8"
