@@ -22,6 +22,7 @@ be unique across packages (design §6).
 | `s3sense_camera_enabled` | substitution (var) | `boards/xiao-esp32s3-sense.yaml` | default `"true"` |
 | `s3sense_mic_enabled` | substitution (var) | `boards/xiao-esp32s3-sense.yaml` | default `"true"` |
 | `s3sense_camera` | id (esp32_camera) | `boards/xiao-esp32s3-sense/camera.yaml` | "Camera" |
+| `s3sense_sccb` | id (i2c) | `boards/xiao-esp32s3-sense/camera.yaml` | camera control bus GPIO40/39; own I2C devices need `i2c_id: xiao_i2c` |
 | `s3sense_i2s` | id (i2s_audio) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM clock GPIO42 |
 | `s3sense_mic` | id (microphone) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM data GPIO41 |
 | `xiao_i2c` | id (i2c) | `buses/i2c.yaml` | D4/D5; included by bus-owning carriers |
@@ -31,7 +32,7 @@ be unique across packages (design §6).
 | `expbase_oled_enabled` / `_rtc_` / `_buzzer_` / `_button_` | substitution (var) | `addons/expansion-base.yaml` | default `"true"` |
 | `expbase_font` | id (font) | `addons/expansion-base/oled.yaml` | Roboto 14 |
 | `expbase_oled` | id (display) | `addons/expansion-base/oled.yaml` | ssd1306_i2c 0x3C, no default content |
-| `expbase_rtc` | id (time) | `addons/expansion-base/rtc.yaml` | pcf8563 0x51 |
+| `expbase_rtc` | id (time) | `addons/expansion-base/rtc.yaml` | pcf8563 0x51, polled every 15min |
 | `expbase_sntp` | id (time) | `addons/expansion-base/rtc.yaml` | needs wifi/ethernet |
 | `expbase_buzzer_out` | id (output) | `addons/expansion-base/buzzer.yaml` | ledc D3 |
 | `expbase_buzzer` | id (rtttl) | `addons/expansion-base/buzzer.yaml` | |

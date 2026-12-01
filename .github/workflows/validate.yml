@@ -16,7 +16,7 @@ jobs:
       - name: Harness unit tests
         run: python3 -m unittest scripts/test_validate.py -v
       - name: Validate packages
-        run: python3 scripts/validate.py --remote-ref ${{ github.sha }}
+        run: python3 scripts/validate.py --remote-ref ${{ github.event.pull_request.head.sha || github.sha }}
 
   compile:
     needs: validate
@@ -48,8 +48,13 @@ jobs:
             ~/.platformio
             ~/.cache/pip
           key: pio-${{ matrix.example }}-${{ hashFiles('.github/workflows/validate.yml') }}
-      - name: Compile
+      - name: Compile (packages at the commit under test)
         working-directory: examples
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXAMPLE: ${{ matrix.example }}.yaml
         run: |
           cp secrets.yaml.example secrets.yaml
-          esphome compile ${{ matrix.example }}.yaml
+          sed -i -E "s|^(\s*ref:) .*$|\1 ${SHA}|" "$EXAMPLE"
+          grep -q "ref: ${SHA}" "$EXAMPLE" || { echo "::error::$EXAMPLE does not import packages at ${SHA}"; exit 1; }
+          esphome compile "$EXAMPLE"

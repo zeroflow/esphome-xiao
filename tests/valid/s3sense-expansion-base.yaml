@@ -1,0 +1,11 @@
+# expect: valid
+# S3 Sense with the camera on must combine with an I2C carrier.
+# assert-present: esp32_camera
+# assert-present: platform: ssd1306_i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-sense.yaml
+  expbase: !include ../../addons/expansion-base.yaml
+  net: !include ../common/wifi.yaml

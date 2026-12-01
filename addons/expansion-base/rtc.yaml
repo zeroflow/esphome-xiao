@@ -1,16 +1,13 @@
 # Part of addons/expansion-base.yaml — PCF8563 RTC, set from SNTP when online.
-esphome:
-  on_boot:
-    priority: 600
-    then:
-      - pcf8563.read_time: expbase_rtc
-
+# The RTC is polled instead of read in `on_boot`: a consumer's own `esphome: on_boot`
+# would replace a package's on_boot when merged. Polling runs its first read within
+# about 5 s of setup, so the time is there at boot without Wi-Fi.
 time:
   - platform: pcf8563
     id: expbase_rtc
     address: 0x51
     i2c_id: xiao_i2c
-    update_interval: never
+    update_interval: 15min
   - platform: sntp
     id: expbase_sntp
     on_time_sync:

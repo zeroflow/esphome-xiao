@@ -1,0 +1,17 @@
+# expect: valid
+# A consumer's own on_boot (list form) must not drop the RTC read at boot.
+# assert-present: consumer-boot-marker
+# assert-absent: update_interval: 4294967295ms
+esphome:
+  name: t
+  on_boot:
+    - priority: -100
+      then:
+        - logger.log: consumer-boot-marker
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include ../../addons/expansion-base.yaml
+  net: !include ../common/wifi.yaml
+
+logger:

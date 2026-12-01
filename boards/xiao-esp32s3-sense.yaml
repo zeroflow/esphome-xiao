@@ -5,9 +5,13 @@
 # Configures: everything from boards/xiao-esp32s3.yaml, plus the camera
 #   (OV2640 / OV3660 / OV5640, auto-detected) and the PDM microphone.
 #   The consumer owns name, logger, api, ota, wifi.
-# Required buses: none (the camera uses its own SCCB pins)
+# Required buses: none
 # Exported ids:
 #   s3sense_camera  esp32_camera "Camera"   (+ octal PSRAM, which the camera needs)
+#   s3sense_sccb    i2c bus for the camera control (GPIO40/39) [camera]. With the
+#                   camera on, a config that also has xiao_i2c has two I2C buses:
+#                   give your own I2C devices `i2c_id: xiao_i2c` (esphome-xiao
+#                   packages already do).
 #   s3sense_i2s     i2s_audio bus (PDM clock GPIO42)
 #   s3sense_mic     microphone i2s_audio, PDM data GPIO41
 # Vars:

@@ -10,7 +10,7 @@
 #   xiao_i2c            i2c bus, D4/D5
 #   expbase_font        font (Roboto 14)                       [oled]
 #   expbase_oled        display ssd1306_i2c 128x64 @0x3C       [oled] no default content
-#   expbase_rtc         time pcf8563 @0x51, read at boot       [rtc]
+#   expbase_rtc         time pcf8563 @0x51, polled every 15min [rtc] (first read ~5 s after boot)
 #   expbase_sntp        time sntp, writes expbase_rtc on sync  [rtc] (needs wifi/ethernet)
 #   expbase_buzzer_out  output ledc on D3                      [buzzer]
 #   expbase_buzzer      rtttl                                  [buzzer]
