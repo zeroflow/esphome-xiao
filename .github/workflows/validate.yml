@@ -31,6 +31,11 @@ jobs:
           - s3-minimal
           - s3sense-camera
           - s3plus-w5500
+          - c6-modules
+          - c3-rs485
+          - c6-cob-led-driver
+          - c3-epaper-v2
+          - s3plus-ee0x
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,22 @@
+# XIAO ESP32-C6 on the COB LED Driver Board: four dimmable channels, two power switches.
+esphome:
+  name: xiao-c6-cob
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: claude/main
+    files:
+      - boards/xiao-esp32c6.yaml
+      - addons/cob-led-driver.yaml
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
