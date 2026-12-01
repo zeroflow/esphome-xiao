@@ -79,7 +79,7 @@ that are not listed there.
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟡 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
 | 6x10 RGB WS2812 Matrix | v1 | `addons/rgb-matrix.yaml` | stackable | 🟡 | data D0 |
 | XIAO Starter Kit | n/a | – | – | – | Grove sensor bundle; candidate for a later `sensors/` |
-| ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | ⚪ | owns `xiao_spi` |
+| ePaper Driver Board | v1 | `addons/epaper-driver-v2.yaml` | carrier | 🟡 | owns `xiao_spi` |
 | 1-Channel Relay | v1 | `addons/relay.yaml` | stackable | 🟡 | D1 |
 | Bus Servo Driver Board | out | – | – | – | no ESPHome component for ST/SC servos |
 | RS485 Breakout Board | v1 | `addons/rs485.yaml` | carrier | 🟡 | UART on D4/D5, DE D2 → no I2C |
@@ -118,7 +118,7 @@ that are not listed there.
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
 | IO Expander (MCP23017) | v1 | `addons/io-expander.yaml` | 🟡 | uses `xiao_i2c` |
-| ePaper Display Board EE02–EE05 | v1 | `addons/epaper-ee0x.yaml` | ⚪ | S3 Plus only |
+| ePaper Display Board EE02–EE05 | v1 | `addons/epaper-ee0x.yaml` | 🟡 | S3 Plus only |
 | 7.5" ePaper Panel | phase 2 | – | – | C3 |
 | TRMNL 7.5" DIY Kit | phase 2 | – | – | S3 Plus |
 | reTerminal E1001–E1004 | phase 2 | – | – | Seeed has official cookbooks |

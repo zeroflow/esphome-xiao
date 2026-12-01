@@ -55,3 +55,7 @@ be unique across packages (design §6).
 | `rgbmtx_strip` | id (light) | `addons/rgb-matrix.yaml` | "RGB Matrix", D0, 60 LEDs |
 | `gps_uart` | id (uart) | `addons/l76k-gps.yaml` | D6 TX / D7 RX, 9600 |
 | `gps_gnss` | id (gps) | `addons/l76k-gps.yaml` | |
+| `epd_model` | substitution (var) | `addons/epaper-driver-v2.yaml`, `addons/epaper-ee0x.yaml` | default `7.50inv2`; the two packages are mutually exclusive carriers |
+| `epd_busy_inverted` | substitution (var) | same | default `"true"` |
+| `epd_display` | id (display) | same | waveshare_epaper, `update_interval: never` |
+| `xiao_spi` (ePaper) | id (spi) | same | declared by the ePaper carriers without MISO |

@@ -1,0 +1,49 @@
+# addons/epaper-ee0x.yaml
+#
+# Seeed Studio XIAO ePaper Display Board EE02 / EE03 / EE04 / EE05 — carrier board.
+# XIAO ESP32-S3 Plus only (uses the back pads D11 and D16).
+#
+# Configures: an SPI e-paper panel on the board's 24-pin connector
+#   (pins from Seeed's wiki: EE04_with_esphome_advanced).
+# Bus: OWNS xiao_spi (D8 SCK, D10 MOSI, no MISO). Do not import buses/spi.yaml as well.
+# Exported ids:
+#   xiao_spi     spi bus
+#   epd_display  display waveshare_epaper, update_interval never, no default content
+# Vars:
+#   epd_model          waveshare_epaper model (default "7.50inv2"; Seeed lists e.g.
+#                      1.54inv2, 2.13inv2, 2.90inv2, gdey042t81, gdey0583t81, 7.50inv2)
+#   epd_busy_inverted  "true" (default) | "false"
+#   50-pin Spectra 6 panels use the epaper_spi platform and are not covered here.
+# Boards: S3 Plus only — on other boards ESPHome reports an unknown ${xiao_d11}.
+# Pin map: D3 BUSY · D7 CS · D8 SCK · D10 MOSI · D11 RST · D16 DC
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32s3-plus.yaml
+#         - addons/epaper-ee0x.yaml
+
+substitutions:
+  epd_model: 7.50inv2
+  epd_busy_inverted: "true"
+
+spi:
+  - id: xiao_spi
+    clk_pin: ${xiao_d8}
+    mosi_pin: ${xiao_d10}
+
+display:
+  - platform: waveshare_epaper
+    id: epd_display
+    spi_id: xiao_spi
+    model: ${epd_model}
+    cs_pin: ${xiao_d7}
+    dc_pin: ${xiao_d16}
+    reset_pin: ${xiao_d11}
+    busy_pin:
+      number: ${xiao_d3}
+      inverted: ${epd_busy_inverted}
+    update_interval: never

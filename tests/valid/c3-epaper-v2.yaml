@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: model: 7.50inv2
+# assert-present: id: xiao_spi
+# assert-absent: miso
+# assert-present: inverted: true
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  epd: !include ../../addons/epaper-driver-v2.yaml
