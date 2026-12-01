@@ -17,6 +17,12 @@
 # Vars:
 #   s3sense_camera_enabled  "true" | "false"  (default "true")
 #   s3sense_mic_enabled     "true" | "false"  (default "true")
+# Camera settings: esp32_camera is a single block, not a list, so override keys
+#   directly (no !extend):
+#     esp32_camera:
+#       name: "Front Door"
+#       resolution: 1600x1200
+#       jpeg_quality: 10
 # Not in v1: microSD (no ESPHome core component; CS GPIO21 is shared with the LED).
 #
 # Import:
