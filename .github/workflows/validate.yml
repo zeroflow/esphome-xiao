@@ -17,3 +17,34 @@ jobs:
         run: python3 -m unittest scripts/test_validate.py -v
       - name: Validate packages
         run: python3 scripts/validate.py --remote-ref ${{ github.sha }}
+
+  compile:
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - c3-expansion-base
+          - c5-minimal
+          - c6-led-driver
+          - s3-minimal
+          - s3sense-camera
+          - s3plus-w5500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.11.1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ matrix.example }}-${{ hashFiles('.github/workflows/validate.yml') }}
+      - name: Compile
+        working-directory: examples
+        run: |
+          cp secrets.yaml.example secrets.yaml
+          esphome compile ${{ matrix.example }}.yaml

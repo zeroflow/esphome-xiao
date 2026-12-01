@@ -4,12 +4,18 @@ Composable [ESPHome](https://esphome.io) packages for Seeed Studio XIAO boards
 and add-ons: pick a board, pick a carrier or modules, set a few vars.
 
 > Community project, not affiliated with Seeed Studio.
-> Status: **pre-v1, under construction** — the matrix below is the plan and the
-> progress tracker. Design: [`docs/superpowers/specs/2026-12-01-esphome-xiao-design.md`](docs/superpowers/specs/2026-12-01-esphome-xiao-design.md).
+> Status: **pre-v1** — the matrix below is also the progress tracker.
+> Design: [`docs/superpowers/specs/2026-12-01-esphome-xiao-design.md`](docs/superpowers/specs/2026-12-01-esphome-xiao-design.md).
 
-## Usage (planned)
+## Usage
+
+Requires ESPHome ≥ 2026.10.0. Your config keeps its own `esphome: name`, `logger`,
+`api`, `ota` and `wifi`; the packages add the hardware.
 
 ```yaml
+esphome:
+  name: my-xiao
+
 packages:
   xiao:
     url: https://github.com/zeroflow/esphome-xiao
@@ -21,7 +27,26 @@ packages:
         vars: { expbase_rtc_enabled: "false" }
 ```
 
-Requires ESPHome ≥ 2026.10.0.
+Complete device configs: [`examples/`](examples/).
+
+### How the packages fit together
+
+- **One board package** (`boards/`): the MCU plus pin substitutions `xiao_d0` …
+  `xiao_d10` (S3 Plus: up to `xiao_d19`). Add-ons only use these, so every add-on
+  works on every board.
+- **At most one carrier** (the board the XIAO plugs into: Expansion Base, LED Driver,
+  COB LED Driver, RS485, ePaper boards). A carrier owns the I2C/SPI bus that is wired
+  on it (`xiao_i2c`, `xiao_spi`).
+- **Any number of stackable modules** (IO Expander, Relay, RGB Matrix, GPS). They use
+  the bus but never declare it. Without a bus-owning carrier, add `buses/i2c.yaml` or
+  `buses/spi.yaml` once.
+- **Toggles and modes** are vars: `<prefix>_<part>_enabled: "false"` switches a part
+  off; enum vars (`antenna`, `leddrv_grove_mode`, `cobdrv_grove_mode`) pick a variant
+  and reject unknown values.
+- **Customise** with `!extend <id>` — e.g. OLED content, LED effects, bus frequency.
+  Every id and var is listed in [`ID-REGISTER.md`](ID-REGISTER.md).
+- Pin conflicts (e.g. Relay and the Expansion Base button both on D1) are reported by
+  ESPHome itself.
 
 ## Support matrix
 
