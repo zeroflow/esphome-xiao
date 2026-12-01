@@ -113,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--remote-ref", help="git ref for tests/remote (must be pushed)")
     ap.add_argument("--only", help="glob on test file names")
     args = ap.parse_args(argv)
+    if "/" in args.esphome:  # cases run with cwd = test dir
+        args.esphome = str(Path(args.esphome).resolve())
 
     failed = 0
     for case in _cases(args.remote_ref, args.only):

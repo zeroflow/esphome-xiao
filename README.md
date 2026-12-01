@@ -39,7 +39,7 @@ that are not listed there.
 
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
-| XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | ⚪ | hw on hand |
+| XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | 🟡 | hw on hand |
 | XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | ⚪ | |
 | XIAO ESP32-S3 Plus | v1 | `boards/xiao-esp32s3-plus.yaml` | ⚪ | D11–D19; raw GPIO until upstream pin names ship |
 | XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | ⚪ | vars camera / mic; microSD not in v1 |
