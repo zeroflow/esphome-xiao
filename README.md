@@ -27,7 +27,7 @@ packages:
         vars: { expbase_rtc_enabled: "false" }
 ```
 
-Complete device configs: [`examples/`](examples/).
+Complete device configs: [`examples/`](examples/). Open work: [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 ### How the packages fit together
 
@@ -70,9 +70,9 @@ that are not listed there.
 | Product | Scope | Package | Status | Notes |
 |---|---|---|---|---|
 | XIAO ESP32-C3 | v1 | `boards/xiao-esp32c3.yaml` | 🟢 hw-tested (C3) | hw on hand |
-| XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | 🟡 | |
+| XIAO ESP32-S3 | v1 | `boards/xiao-esp32s3.yaml` | 🟢 hw-tested (via S3 Sense) | |
 | XIAO ESP32-S3 Plus | v1 | `boards/xiao-esp32s3-plus.yaml` | 🟡 | D11–D19; raw GPIO until upstream pin names ship |
-| XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | 🟡 | vars camera / mic; microSD not in v1 |
+| XIAO ESP32-S3 Sense | v1 | `boards/xiao-esp32s3-sense.yaml` | 🟢 hw-tested (S3 Sense, camera) | vars camera / mic; microSD not in v1 |
 | XIAO ESP32-C6 | v1 | `boards/xiao-esp32c6.yaml` | 🟢 hw-tested (C6) | var `antenna`; hw-tested with `internal` only — `external` / `switchable` untested |
 | XIAO ESP32-C5 | v1 | `boards/xiao-esp32c5.yaml` | 🟡 | raw GPIO until upstream pin names ship |
 | XIAO nRF52840 | later | – | ⏳ | ESPHome `nrf52` (Zephyr), BLE only, partial support |

@@ -1,0 +1,40 @@
+# Backlog
+
+Open work after v1, roughly by priority. Status per product lives in the README matrix.
+
+## Hardware tests still open
+- **C6 `antenna: external` / `switchable`** — needs a U.FL antenna on the test C6 (`internal` is hw-tested).
+- **Expansion Base on hardware:** OLED content, buzzer and user button are configured and log no errors on
+  the C6, but were not checked by eye yet; RTC holding time across a reboot without Wi-Fi not tested.
+- **LED Driver `i2c` mode** and the terminal-block strip (`leddrv_strip`) — only the Grove stick in
+  `neopixel` mode is hw-tested.
+- **S3 Sense microphone** — the camera is hw-tested; the mic part (`s3sense_mic`) is not.
+  Observation: free heap 203 KB vs. 222 KB on the previous hand-written firmware (same camera settings).
+
+## S3 family
+Seeed's line-up is a hierarchy: **S3** (castellations only) → **S3 Plus** (adds the back pads D11–D19 and the
+B2B connector) → **S3 Sense** (camera/mic/SD board on the B2B connector; product photos show a `D12` pad, so
+current Sense base boards look like Plus boards).
+- Verify whether current S3 Sense base boards expose D11–D19. If yes, give `xiao-esp32s3-sense.yaml` the
+  `xiao_d11` … `xiao_d19` substitutions.
+- Do **not** let Sense inherit `xiao-esp32s3-plus.yaml`: Seeed lists 16 MB flash for the Plus and 8 MB for the
+  Sense, and the board id sets the flash size — a Plus partition table on an 8 MB module breaks OTA.
+- Optional cleanup: share the S3 D0–D10 pin table between S3 and S3 Plus (identical GPIOs; only the
+  substitution values differ while the Plus has no ESPHome pin names).
+
+## Upstream
+- ESPHome PR "[esp32] Pin names for Seeed XIAO ESP32-C5 and ESP32-S3 Plus" (maintainer opens it). Once
+  released, switch `boards/xiao-esp32c5.yaml` and `boards/xiao-esp32s3-plus.yaml` to silkscreen names.
+
+## v1.1 candidates (pins confirmed, see docs/research/2026-12-01-later-addons-pins.md)
+- Round Display (GC9A01A, CHSC6X touch, BM8563) — carrier, owns `xiao_i2c` + `xiao_spi`.
+- CAN Bus (MCP2515, CS D7, INT D6, **16 MHz**) — stackable, uses `xiao_spi`.
+- Grove Base — carrier, pin map + `grove_mode`.
+- 24GHz mmWave add-on (LD2410B on D2/D3, 256000 baud).
+- Later, once hardware is around: Wio-SX1262 (RF_SW1 handling), XIAOML/IMU kit (I2C pins unconfirmed).
+
+## Other
+- wifi-airquality migrates to esphome-xiao after v1.0.0 (id renames: `bus_a` → `xiao_i2c`, `oled` →
+  `expbase_oled`, `aqi_strip` → `leddrv_strip`/`leddrv_grove_strip`, …).
+- Two board packages imported together are not detected (documented; a guard would cost a runtime component).
+- Phase 2: gadgets / kits under `kits/`.
