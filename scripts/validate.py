@@ -82,6 +82,7 @@ class MatrixCase:
 #   wifi   whether the generated config gets a Wi-Fi stub (default True)
 MATRIX_RULES: dict[str, dict] = {
     "addons/io-expander.yaml": {"needs": ["buses/i2c.yaml"]},
+    "addons/can-bus.yaml": {"needs": ["buses/spi.yaml"]},
     "addons/epaper-ee0x.yaml": {
         "only": ["boards/xiao-esp32s3-plus.yaml"],
         "error": "Cannot resolve pin name '${xiao_d11}'",

@@ -1,0 +1,8 @@
+# expect: invalid
+# expect-error: requires component spi
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  can: !include ../../addons/can-bus.yaml

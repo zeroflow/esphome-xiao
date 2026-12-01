@@ -1,0 +1,50 @@
+# addons/can-bus.yaml
+#
+# Seeed Studio CAN Bus Breakout Board for XIAO (MCP2515 + SN65HVD230) — stackable module.
+#
+# Configures: the MCP2515 CAN controller on the XIAO SPI bus.
+# Bus: USES xiao_spi — import buses/spi.yaml unless a carrier already owns it. Without a
+#   bus ESPHome reports "Component canbus.mcp2515 requires component spi".
+# Exported ids:
+#   canbus_mcp  canbus mcp2515 — send with `canbus.send: {canbus_id: canbus_mcp, …}`
+# Vars:
+#   canbus_bit_rate  default "500KBPS" (ESPHome enum, e.g. 125KBPS, 250KBPS, 1000KBPS)
+#   canbus_can_id    this node's id for canbus.send, default "0x100"
+# Notes:
+#   - The board has a 16 MHz crystal; ESPHome's default (8 MHz) would give wrong bit rates.
+#   - INT (D6) is not used: ESPHome's mcp2515 polls, so D6 stays free (default UART TX!).
+#   - 120 Ω termination is closed via solder pad P1; RESET is pulled up on the board.
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D7 CS · D8 SCK · D9 MISO · D10 MOSI
+#
+# Handle frames:
+#   canbus:
+#     - id: !extend canbus_mcp
+#       on_frame:
+#         - can_id: 0x200
+#           then:
+#             - logger.log: "frame 0x200"
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.1.0
+#       files:
+#         - boards/xiao-esp32s3.yaml
+#         - buses/spi.yaml
+#         - path: addons/can-bus.yaml
+#           vars: { canbus_bit_rate: 250KBPS }
+
+substitutions:
+  canbus_bit_rate: 500KBPS
+  canbus_can_id: "0x100"
+
+canbus:
+  - platform: mcp2515
+    id: canbus_mcp
+    spi_id: xiao_spi
+    cs_pin: ${xiao_d7}
+    clock: 16MHZ
+    bit_rate: ${canbus_bit_rate}
+    can_id: ${canbus_can_id}

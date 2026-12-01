@@ -37,6 +37,7 @@ jobs:
           - c3-epaper-v2
           - s3plus-ee0x
           - c6-round-display
+          - s3-can-bus
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

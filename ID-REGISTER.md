@@ -69,3 +69,6 @@ be unique across packages (design §6).
 | `rounddisp_rtc` | id (time) | `addons/round-display/rtc.yaml` | bm8563 0x51, polled every 15min |
 | `rounddisp_sntp` | id (time) | `addons/round-display/rtc.yaml` | needs wifi/ethernet |
 | `rounddisp_battery` | id (sensor) | `addons/round-display/battery.yaml` | "Battery Voltage", A0 ×2 |
+| `canbus_bit_rate` | substitution (var) | `addons/can-bus.yaml` | default `500KBPS` |
+| `canbus_can_id` | substitution (var) | `addons/can-bus.yaml` | default `"0x100"` |
+| `canbus_mcp` | id (canbus) | `addons/can-bus.yaml` | mcp2515, CS D7, 16 MHz, uses `xiao_spi` |
