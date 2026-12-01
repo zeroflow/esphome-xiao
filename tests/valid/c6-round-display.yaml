@@ -1,0 +1,16 @@
+# expect: valid
+# assert-present: model: GC9A01A
+# assert-present: platform: chsc6x
+# assert-present: platform: bm8563
+# assert-present: Battery Voltage
+# assert-present: Display Backlight
+# assert-present: id: xiao_spi
+# assert-present: id: xiao_i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  rounddisp: !include
+    file: ../../addons/round-display.yaml
+  net: !include ../common/wifi.yaml

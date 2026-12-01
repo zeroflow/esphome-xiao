@@ -36,6 +36,7 @@ jobs:
           - c6-cob-led-driver
           - c3-epaper-v2
           - s3plus-ee0x
+          - c6-round-display
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,82 @@
+# addons/round-display.yaml
+#
+# Seeed Studio Round Display for XIAO — carrier board.
+#
+# Configures: the 1.28" 240x240 round LCD (GC9A01A), its dimmable backlight, the CHSC6X
+#   touch controller, the BM8563 RTC (+ SNTP write-back) and the battery voltage.
+# Bus: OWNS xiao_i2c and xiao_spi (includes buses/i2c.yaml and buses/spi.yaml) — do not
+#   import those as well. D6/D7 are taken (backlight, touch INT): no buses/uart.yaml or GPS.
+# Exported ids:
+#   xiao_i2c                 i2c bus, D4/D5
+#   xiao_spi                 spi bus, D8/D9/D10
+#   rounddisp_display        display mipi_spi GC9A01A, no default content
+#   rounddisp_backlight_out  output ledc on D6
+#   rounddisp_backlight      light "Display Backlight", on after boot
+#   rounddisp_touch          touchscreen chsc6x @0x2E, INT D7     [touch]
+#   rounddisp_rtc            time bm8563 @0x51, polled every 15min  [rtc]
+#   rounddisp_sntp           time sntp, writes rounddisp_rtc        [rtc] (needs wifi/ethernet)
+#   rounddisp_battery        sensor "Battery Voltage" on A0         [battery]
+# Vars (all "true" | "false", default "true"):
+#   rounddisp_touch_enabled, rounddisp_rtc_enabled, rounddisp_battery_enabled
+# Not in v1.1: microSD (CS D2).
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D0 battery · D1 LCD CS · D3 LCD DC · D4 SDA · D5 SCL · D6 backlight ·
+#   D7 touch INT · D8 SCK · D9 MISO (SD only) · D10 MOSI. LCD and touch have no reset pin.
+# Hardware notes (not verified on hardware yet):
+#   - The KE switch exists on v1.1 boards (after 2023-04-07) only; backlight and battery
+#     divider are behind it, so switch it on.
+#   - Touch INT polarity and whether the battery divider is gated are unverified.
+#
+# Show something on the display:
+#   display:
+#     - id: !extend rounddisp_display
+#       lambda: |-
+#         it.strftime(120, 120, id(my_font), TextAlign::CENTER, "%H:%M", id(rounddisp_rtc).now());
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.1.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - path: addons/round-display.yaml
+#           vars: { rounddisp_battery_enabled: "false" }
+
+substitutions:
+  rounddisp_touch_enabled: "true"
+  rounddisp_rtc_enabled: "true"
+  rounddisp_battery_enabled: "true"
+
+packages:
+  rounddisp_i2c: !include ../buses/i2c.yaml
+  rounddisp_spi: !include ../buses/spi.yaml
+  rounddisp_touch: !include
+    file: round-display/touch.yaml
+    condition: ${rounddisp_touch_enabled}
+  rounddisp_rtc: !include
+    file: round-display/rtc.yaml
+    condition: ${rounddisp_rtc_enabled}
+  rounddisp_battery: !include
+    file: round-display/battery.yaml
+    condition: ${rounddisp_battery_enabled}
+
+display:
+  - platform: mipi_spi
+    id: rounddisp_display
+    model: GC9A01A
+    spi_id: xiao_spi
+    cs_pin: ${xiao_d1}
+    dc_pin: ${xiao_d3}
+
+output:
+  - platform: ledc
+    id: rounddisp_backlight_out
+    pin: ${xiao_d6}
+
+light:
+  - platform: monochromatic
+    id: rounddisp_backlight
+    name: "Display Backlight"
+    output: rounddisp_backlight_out
+    restore_mode: RESTORE_DEFAULT_ON

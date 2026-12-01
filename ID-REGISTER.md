@@ -25,8 +25,8 @@ be unique across packages (design §6).
 | `s3sense_sccb` | id (i2c) | `boards/xiao-esp32s3-sense/camera.yaml` | camera control bus GPIO40/39; own I2C devices need `i2c_id: xiao_i2c` |
 | `s3sense_i2s` | id (i2s_audio) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM clock GPIO42 |
 | `s3sense_mic` | id (microphone) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM data GPIO41 |
-| `xiao_i2c` | id (i2c) | `buses/i2c.yaml` | D4/D5; included by bus-owning carriers |
-| `xiao_spi` | id (spi) | `buses/spi.yaml` | D8/D9/D10 |
+| `xiao_i2c` | id (i2c) | `buses/i2c.yaml` | D4/D5; included by bus-owning carriers (Expansion Base, LED Driver, COB LED Driver, Round Display) |
+| `xiao_spi` | id (spi) | `buses/spi.yaml` | D8/D9/D10; included by the Round Display |
 | `xiao_uart` | id (uart) | `buses/uart.yaml` | D6/D7 |
 | `xiao_uart_baud_rate` | substitution (var) | `buses/uart.yaml` | default `"115200"` |
 | `expbase_oled_enabled` / `_rtc_` / `_buzzer_` / `_button_` | substitution (var) | `addons/expansion-base.yaml` | default `"true"` |
@@ -61,3 +61,11 @@ be unique across packages (design §6).
 | `epd_display` | id (display) | same | waveshare_epaper, `update_interval: never` |
 | `xiao_spi` (ePaper) | id (spi) | same | declared by the ePaper carriers without MISO |
 | `w5500_eth` | id (ethernet) | `addons/w5500.yaml` | S3 Plus only |
+| `rounddisp_touch_enabled` / `_rtc_` / `_battery_` | substitution (var) | `addons/round-display.yaml` | default `"true"` |
+| `rounddisp_display` | id (display) | `addons/round-display.yaml` | mipi_spi GC9A01A, CS D1, DC D3, no default content |
+| `rounddisp_backlight_out` | id (output ledc) | `addons/round-display.yaml` | D6 |
+| `rounddisp_backlight` | id (light) | `addons/round-display.yaml` | "Display Backlight", RESTORE_DEFAULT_ON |
+| `rounddisp_touch` | id (touchscreen) | `addons/round-display/touch.yaml` | chsc6x 0x2E, INT D7 |
+| `rounddisp_rtc` | id (time) | `addons/round-display/rtc.yaml` | bm8563 0x51, polled every 15min |
+| `rounddisp_sntp` | id (time) | `addons/round-display/rtc.yaml` | needs wifi/ethernet |
+| `rounddisp_battery` | id (sensor) | `addons/round-display/battery.yaml` | "Battery Voltage", A0 ×2 |

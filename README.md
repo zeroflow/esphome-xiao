@@ -58,7 +58,7 @@ Structure follows the [Seeed XIAO product catalog](https://www.seeedstudio.com/x
 (23 dev boards · 22 add-ons · 18 gadgets, as of 2026-12-01), plus related products
 that are not listed there.
 
-**Scope:** `v1` first release · `later` planned, blocked on something (see notes) ·
+**Scope:** `v1` first release · `v1.1` second release · `later` planned, blocked on something (see notes) ·
 `phase 2` gadgets/kits · `n/a` passive accessory, nothing to configure ·
 `never` not possible with ESPHome (no platform, no radio, no component) — not planned.
 
@@ -105,7 +105,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟢 hw-tested (C6) | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
 | CAN Bus Breakout Board | later | – | stackable | ⏳ | pins confirmed (CS D7, INT D6, 16 MHz crystal, `mcp2515`) → v1.1 candidate |
 | Grove Base | later | – | carrier | ⏳ | pin map confirmed from KiCad → v1.1 candidate (pin map + `grove_mode`) |
-| Round Display | later | – | carrier | ⏳ | pins confirmed (GC9A01A, CHSC6X touch, BM8563 RTC) → v1.1 candidate |
+| Round Display | v1.1 | `addons/round-display.yaml` | carrier | 🟡 | owns `xiao_i2c` + `xiao_spi`; touch / RTC / battery vars; D6/D7 used → no UART/GPS; SD not in v1.1 |
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟡 | covered by the camera var |
 | 2.4GHz Rod Antenna | n/a | – | – | ➖ | use with C6 `antenna: external` |
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟡 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
