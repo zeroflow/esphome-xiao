@@ -135,4 +135,4 @@ that are not listed there.
 
 ## License
 
-TBD
+[MIT](LICENSE)
