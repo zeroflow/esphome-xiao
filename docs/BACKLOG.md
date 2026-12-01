@@ -15,8 +15,8 @@ Open work after v1, roughly by priority. Status per product lives in the README 
   Wio-SX1262 (RF_SW1 static high vs. RX/TX toggling, edge-module button polarity).
 
 ## S3 family
-Seeed's line-up is a hierarchy: **S3** (castellations only) → **S3 Plus** (adds the back pads D11–D19 and the
-B2B connector) → **S3 Sense** (camera/mic/SD board on the B2B connector; product photos show a `D12` pad, so
+Seeed's line-up is a hierarchy: **S3** (castellations + B2B connector — Seeed ships the Wio-SX1262 B2B kit with a
+plain S3; corrected 2026-12-01) → **S3 Plus** (adds the back pads D11–D19) → **S3 Sense** (camera/mic/SD board on the B2B connector; product photos show a `D12` pad, so
 current Sense base boards look like Plus boards).
 - Verify whether current S3 Sense base boards expose D11–D19. If yes, give `xiao-esp32s3-sense.yaml` the
   `xiao_d11` … `xiao_d19` substitutions.

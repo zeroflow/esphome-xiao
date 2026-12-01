@@ -19,6 +19,7 @@
 #   xiao_d9=GPIO8, xiao_d10=GPIO9,
 #   xiao_d11..d19 = GPIO38, 39, 40, 41, 42, 10, 13, 12, 11
 #   xiao_a0..a5 = GPIO1..6, xiao_a8..a10 = GPIO7..9
+#   xiao_b2b_38..42 = GPIO38..42 on the B2B connector (same GPIOs as the pads D11..D15)
 #
 # Import:
 #   packages:
@@ -57,6 +58,11 @@ substitutions:
   xiao_a8: "7"
   xiao_a9: "8"
   xiao_a10: "9"
+  xiao_b2b_38: "38"
+  xiao_b2b_39: "39"
+  xiao_b2b_40: "40"
+  xiao_b2b_41: "41"
+  xiao_b2b_42: "42"
 
 esphome:
   min_version: 2026.10.0

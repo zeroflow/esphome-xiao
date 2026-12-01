@@ -1,0 +1,15 @@
+# expect: valid
+# assert-present: hw_version: sx1262
+# assert-absent: esp32_camera
+esphome:
+  name: t
+
+packages:
+  board: !include
+    file: ../../boards/xiao-esp32s3-sense.yaml
+    vars:
+      s3sense_camera_enabled: "false"
+      s3sense_mic_enabled: "false"
+  spi: !include ../../buses/spi.yaml
+  lora: !include ../../addons/wio-sx1262-b2b.yaml
+  net: !include ../common/wifi.yaml

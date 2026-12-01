@@ -1,0 +1,10 @@
+# expect: invalid
+# expect-error: is used in multiple places
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32s3-sense.yaml
+  spi: !include ../../buses/spi.yaml
+  lora: !include ../../addons/wio-sx1262-b2b.yaml
+  net: !include ../common/wifi.yaml

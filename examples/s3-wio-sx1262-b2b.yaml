@@ -1,13 +1,13 @@
-# XIAO ESP32-S3 Plus with the Wio-SX1262 B2B kit: logs received LoRa packets (EU868).
+# XIAO ESP32-S3 (as Seeed ships the kit) with the Wio-SX1262 B2B kit: logs received LoRa packets (EU868).
 esphome:
-  name: xiao-s3plus-wio-sx1262
+  name: xiao-s3-wio-sx1262
 
 packages:
   xiao:
     url: https://github.com/zeroflow/esphome-xiao
     ref: v1.1.0
     files:
-      - boards/xiao-esp32s3-plus.yaml
+      - boards/xiao-esp32s3.yaml
       - buses/spi.yaml
       - addons/wio-sx1262-b2b.yaml
 

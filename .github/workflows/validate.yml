@@ -40,7 +40,7 @@ jobs:
           - s3-can-bus
           - c3-mmwave
           - c6-wio-sx1262
-          - s3plus-wio-sx1262-b2b
+          - s3-wio-sx1262-b2b
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

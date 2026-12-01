@@ -1,5 +1,5 @@
 # expect: invalid
-# expect-error: Cannot resolve pin name '${xiao_d1
+# expect-error: Cannot resolve pin name '${xiao_b2b_
 esphome:
   name: t
 

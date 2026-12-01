@@ -80,14 +80,17 @@ class MatrixCase:
 #   needs  extra packages the add-on requires (e.g. a bus for a stackable module)
 #   only   boards it supports; on every other board the config must fail with `error`
 #   wifi   whether the generated config gets a Wi-Fi stub (default True)
+#   board_errors  {board: error} — boards where the add-on fits but the board's own defaults
+#          clash (e.g. S3 Sense camera on the B2B pins); those pairs must fail with that error
 MATRIX_RULES: dict[str, dict] = {
     "addons/io-expander.yaml": {"needs": ["buses/i2c.yaml"]},
     "addons/can-bus.yaml": {"needs": ["buses/spi.yaml"]},
     "addons/wio-sx1262.yaml": {"needs": ["buses/spi.yaml"]},
     "addons/wio-sx1262-b2b.yaml": {
         "needs": ["buses/spi.yaml"],
-        "only": ["boards/xiao-esp32s3-plus.yaml"],
-        "error": "Cannot resolve pin name '${xiao_d1",
+        "only": ["boards/xiao-esp32s3.yaml", "boards/xiao-esp32s3-plus.yaml", "boards/xiao-esp32s3-sense.yaml"],
+        "error": "Cannot resolve pin name '${xiao_b2b_",
+        "board_errors": {"boards/xiao-esp32s3-sense.yaml": "is used in multiple places"},
     },
     "addons/epaper-ee0x.yaml": {
         "only": ["boards/xiao-esp32s3-plus.yaml"],
@@ -113,12 +116,15 @@ def board_matrix_cases(boards: list[str], addons: list[str], rules: dict[str, di
             if rule.get("wifi", True):
                 lines += ["", "wifi:", "  ssid: matrix-ssid", "  password: matrix-password"]
             supported = "only" not in rule or board in rule["only"]
+            error = "" if supported else rule.get("error", "")
+            if board in rule.get("board_errors", {}):
+                supported, error = False, rule["board_errors"][board]
             cases.append(
                 MatrixCase(
                     name=f"{Path(board).stem}+{Path(addon).stem}",
                     text="\n".join(lines) + "\n",
                     expect="valid" if supported else "invalid",
-                    error="" if supported else rule.get("error", ""),
+                    error=error,
                 )
             )
     return cases

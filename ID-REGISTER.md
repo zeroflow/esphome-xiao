@@ -11,6 +11,7 @@ be unique across packages (design §6).
 | `xiao_d0` … `xiao_d10` | substitution | `boards/*.yaml` | header pins; silkscreen name or raw GPIO (C5, S3 Plus) |
 | `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2, S3 / S3 Plus: a0–a5, a8–a10, C5: a0) |
 | `xiao_d11` … `xiao_d19` | substitution | `boards/xiao-esp32s3-plus.yaml` | S3 Plus back pads only |
+| `xiao_b2b_38` … `xiao_b2b_42` | substitution | `boards/xiao-esp32s3.yaml`, `boards/xiao-esp32s3-plus.yaml` (S3 Sense inherits) | GPIO38–42 on the B2B connector |
 
 ## Ids and vars
 
@@ -78,5 +79,5 @@ be unique across packages (design §6).
 | `mmwave_presence`, `mmwave_moving`, `mmwave_still` | id (binary_sensor) | `addons/mmwave-24ghz/presence.yaml` | "Presence", "Moving Target", "Still Target" |
 | `sx1262_frequency` | substitution (var) | `addons/wio-sx1262.yaml`, `addons/wio-sx1262-b2b.yaml` | default `868.1MHz`; the two packages are mutually exclusive |
 | `sx1262_radio` | id (sx126x) | same | LoRa, TCXO 1.8 V, DIO2 RF switch, uses `xiao_spi` |
-| `sx1262_rf_sw1` | id (switch, internal) | same | RF_SW1 held high = RX (edge D5, B2B D11); switch low around TX |
+| `sx1262_rf_sw1` | id (switch, internal) | same | RF_SW1 held high = RX (edge D5, B2B GPIO38); switch low around TX |
 | `sx1262_button` | id (binary_sensor) | `addons/wio-sx1262.yaml` | "LoRa Button", D0 (edge module only) |

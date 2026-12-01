@@ -1,6 +1,6 @@
 # addons/wio-sx1262-b2b.yaml
 #
-# Seeed Studio Wio-SX1262 for XIAO, B2B kit (LoRa on the B2B connector) — XIAO ESP32-S3 Plus only.
+# Seeed Studio Wio-SX1262 for XIAO, B2B kit (LoRa on the B2B connector) — XIAO ESP32-S3 family.
 # For the edge-pin module use addons/wio-sx1262.yaml instead — same ids, never import both.
 #
 # Configures: the SX1262 radio (TCXO 1.8 V on DIO3, DIO2 drives the RF switch) and its
@@ -26,9 +26,12 @@
 #       - switch.turn_on: sx1262_rf_sw1
 #   - Do not populate the kit's 1x7 headers on an S3: they short GPIO1-5 to GPIO38-42
 #     (inferred from Seeed's schematic).
-# Boards: S3 Plus only (B2B pads D11..D15) — on other boards ESPHome reports an unknown
-#   ${xiao_d1x} substitution.
-# Pin map: D11 RF_SW1 · D12 DIO1 · D13 BUSY · D14 NSS · D15 RST · D8 SCK · D9 MISO · D10 MOSI
+# Boards: S3 (Seeed ships the kit with it), S3 Plus, and S3 Sense with
+#   s3sense_camera_enabled / s3sense_mic_enabled "false" (the camera board sits on the same
+#   connector; with it on, ESPHome reports "Pin … is used in multiple places"). Other boards
+#   have no B2B connector: "Cannot resolve pin name '${xiao_b2b_38}'".
+# Pin map (B2B GPIOs): 38 RF_SW1 · 39 DIO1 · 40 BUSY · 41 NSS · 42 RST · D8 SCK · D9 MISO ·
+#   D10 MOSI. On the S3 Plus GPIO38..42 are also the pads D11..D15 — leave those free.
 #
 # Import:
 #   packages:
@@ -36,7 +39,7 @@
 #       url: https://github.com/zeroflow/esphome-xiao
 #       ref: v1.1.0
 #       files:
-#         - boards/xiao-esp32s3-plus.yaml
+#         - boards/xiao-esp32s3.yaml
 #         - buses/spi.yaml
 #         - addons/wio-sx1262-b2b.yaml
 
@@ -46,10 +49,10 @@ substitutions:
 sx126x:
   - id: sx1262_radio
     spi_id: xiao_spi
-    cs_pin: ${xiao_d14}
-    dio1_pin: ${xiao_d12}
-    rst_pin: ${xiao_d15}
-    busy_pin: ${xiao_d13}
+    cs_pin: ${xiao_b2b_41}
+    dio1_pin: ${xiao_b2b_39}
+    rst_pin: ${xiao_b2b_42}
+    busy_pin: ${xiao_b2b_40}
     hw_version: sx1262
     rf_switch: true
     tcxo_voltage: 1_8V
@@ -60,7 +63,7 @@ sx126x:
 switch:
   - platform: gpio
     id: sx1262_rf_sw1
-    pin: ${xiao_d11}
+    pin: ${xiao_b2b_38}
     restore_mode: ALWAYS_ON
     internal: true
 
