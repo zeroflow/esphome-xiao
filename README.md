@@ -101,11 +101,11 @@ Add-ons work on every v1 board unless the notes say otherwise.
 |---|---|---|---|---|---|
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | 🟠 | own UART D6/D7, `gps` |
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | 🟠 | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
-| 24GHz mmWave Human Static Presence Module | later | – | stackable | ⏳ | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
+| 24GHz mmWave Human Static Presence Module | later | – | stackable | ⏳ | pins confirmed (UART D2/D3, `ld2410`, 256000 baud) → v1.1 candidate; Seeed's D6/D7 YAML is a separate C6 kit |
 | Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟠 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
-| CAN Bus Breakout Board | later | – | stackable | ⏳ | `mcp2515`, CS D7; INT pin unverified |
-| Grove Base | later | – | carrier | ⏳ | pin map only as image — verify |
-| Round Display | later | – | carrier | ⏳ | GC9A01 + touch (chip unclear) + RTC; pins unverified |
+| CAN Bus Breakout Board | later | – | stackable | ⏳ | pins confirmed (CS D7, INT D6, 16 MHz crystal, `mcp2515`) → v1.1 candidate |
+| Grove Base | later | – | carrier | ⏳ | pin map confirmed from KiCad → v1.1 candidate (pin map + `grove_mode`) |
+| Round Display | later | – | carrier | ⏳ | pins confirmed (GC9A01A, CHSC6X touch, BM8563 RTC) → v1.1 candidate |
 | OV5640 Camera for S3 Sense | v1 | part of `xiao-esp32s3-sense` | – | 🟠 | covered by the camera var |
 | 2.4GHz Rod Antenna | n/a | – | – | ➖ | use with C6 `antenna: external` |
 | COB LED Driver Board | v1 | `addons/cob-led-driver.yaml` | carrier | 🟠 | PWM active-low D2/D3/D8/D9; `cobdrv_grove_mode` |
@@ -120,7 +120,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | Aluminum Heat Sink | n/a | – | – | ➖ |  |
 | Acrylic Case for Expansion Base | n/a | – | – | ➖ |  |
 | Machine Learning Practical Class Kit | n/a | – | – | ➖ | course kit |
-| XIAO IMU (LSM6DS3) Kit | later | – | – | ⏳ | S3 Sense + IMU + OLED; `lsm6ds` exists, pins to verify |
+| XIAO IMU (LSM6DS3) Kit | later | – | – | ⏳ | LSM6DS3TR-C 0x6A + SSD1306 72×40; I2C pins still unconfirmed (no schematic) |
 
 ### Gadgets (18) — phase 2
 
@@ -154,7 +154,7 @@ Add-ons work on every v1 board unless the notes say otherwise.
 | 7.5" ePaper Panel | phase 2 | – | 📅 | C3 |
 | TRMNL 7.5" DIY Kit | phase 2 | – | 📅 | S3 Plus |
 | reTerminal E1001–E1004 | phase 2 | – | 📅 | Seeed has official cookbooks |
-| Wio-SX1262 kit | later | – | ⏳ | `sx126x`; pins from third-party sources only |
+| Wio-SX1262 kit | later | – | ⏳ | pins confirmed from Seeed schematics (B2B kit + edge-pin module); RF_SW1 handling needs a hardware test |
 | Logger HAT (third party) | later | – | ⏳ | SHT40, BH1750, PCF8563 |
 
 ### Buses
