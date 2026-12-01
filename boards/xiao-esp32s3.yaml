@@ -7,6 +7,8 @@
 # Required buses: none
 # Exported ids: none
 # Vars: none
+# Strapping pins on the header: D2 (GPIO3). Avoid loads that hold it at reset;
+#   ESPHome warns about it.
 # User LED: pin `LED` (GPIO21), active-low — use `inverted: true`.
 #
 # Pin substitutions (silkscreen name -> ESPHome pin name):

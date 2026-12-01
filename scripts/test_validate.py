@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from validate import Directives, evaluate, matrix_gaps, parse_directives  # noqa: E402
+from validate import Directives, board_matrix_cases, evaluate, matrix_gaps, parse_directives  # noqa: E402
 
 
 class ParseDirectivesTest(unittest.TestCase):
@@ -71,6 +71,27 @@ class EvaluateTest(unittest.TestCase):
         msgs = evaluate(Directives("invalid", ["redefined"], [], []), 1, "other error")
         self.assertEqual(len(msgs), 1)
         self.assertIn("redefined", msgs[0])
+
+
+class BoardMatrixTest(unittest.TestCase):
+    def test_every_board_addon_pair(self) -> None:
+        cases = board_matrix_cases(["boards/a.yaml", "boards/b.yaml"], ["addons/x.yaml"], {})
+        self.assertEqual([c.name for c in cases], ["a+x", "b+x"])
+        self.assertTrue(all(c.expect == "valid" for c in cases))
+        self.assertIn("../boards/a.yaml", cases[0].text)
+        self.assertIn("../addons/x.yaml", cases[0].text)
+
+    def test_rules_add_includes_and_restrict_boards(self) -> None:
+        rules = {"addons/x.yaml": {"needs": ["buses/i2c.yaml"], "only": ["boards/b.yaml"], "wifi": False}}
+        a, b = board_matrix_cases(["boards/a.yaml", "boards/b.yaml"], ["addons/x.yaml"], rules)
+        self.assertEqual(a.expect, "invalid")
+        self.assertEqual(b.expect, "valid")
+        self.assertIn("../buses/i2c.yaml", b.text)
+        self.assertNotIn("wifi:", b.text)
+
+    def test_wifi_by_default(self) -> None:
+        (c,) = board_matrix_cases(["boards/a.yaml"], ["addons/x.yaml"], {})
+        self.assertIn("wifi:", c.text)
 
 
 class MatrixGapsTest(unittest.TestCase):

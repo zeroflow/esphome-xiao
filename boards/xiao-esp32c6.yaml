@@ -18,6 +18,7 @@
 #   The antenna pins are always driven: whether an unpowered RF switch passes the
 #   ceramic antenna is undocumented, so the package never leaves them floating.
 #   The user LED is pin `LED` (GPIO15).
+# Strapping pins: none on the header (GPIO4/5/8/9/15 are pads or onboard only).
 #
 # Pin substitutions (silkscreen name -> ESPHome pin name):
 #   xiao_d0..xiao_d10 -> D0..D10   (D0=GPIO0, D1=GPIO1, D2=GPIO2, D3=GPIO21, D4=GPIO22,

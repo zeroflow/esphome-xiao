@@ -68,6 +68,77 @@ def evaluate(d: Directives, returncode: int, output: str) -> list[str]:
     return [f"expect-error not in output: {s!r}" for s in d.errors if s not in output]
 
 
+@dataclass
+class MatrixCase:
+    name: str
+    text: str
+    expect: str
+    error: str = ""
+
+
+# Per-add-on rules for the board x add-on matrix:
+#   needs  extra packages the add-on requires (e.g. a bus for a stackable module)
+#   only   boards it supports; on every other board the config must fail with `error`
+#   wifi   whether the generated config gets a Wi-Fi stub (default True)
+MATRIX_RULES: dict[str, dict] = {
+    "addons/io-expander.yaml": {"needs": ["buses/i2c.yaml"]},
+    "addons/epaper-ee0x.yaml": {
+        "only": ["boards/xiao-esp32s3-plus.yaml"],
+        "error": "Cannot resolve pin name '${xiao_d11}'",
+    },
+    "addons/w5500.yaml": {
+        "only": ["boards/xiao-esp32s3-plus.yaml"],
+        "error": "Cannot resolve pin name '${xiao_d16}'",
+        "wifi": False,
+    },
+}
+
+
+def board_matrix_cases(boards: list[str], addons: list[str], rules: dict[str, dict]) -> list[MatrixCase]:
+    """One config per (board, add-on) pair, written for a directory one level below the repo root."""
+    cases = []
+    for board in boards:
+        for addon in addons:
+            rule = rules.get(addon, {})
+            includes = [board, *rule.get("needs", []), addon]
+            lines = ["esphome:", "  name: matrix", "", "packages:"]
+            lines += [f"  p{i}: !include ../{inc}" for i, inc in enumerate(includes)]
+            if rule.get("wifi", True):
+                lines += ["", "wifi:", "  ssid: matrix-ssid", "  password: matrix-password"]
+            supported = "only" not in rule or board in rule["only"]
+            cases.append(
+                MatrixCase(
+                    name=f"{Path(board).stem}+{Path(addon).stem}",
+                    text="\n".join(lines) + "\n",
+                    expect="valid" if supported else "invalid",
+                    error="" if supported else rule.get("error", ""),
+                )
+            )
+    return cases
+
+
+def _run_matrix(esphome: str) -> int:
+    boards = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "boards").glob("*.yaml"))]
+    addons = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "addons").glob("*.yaml"))]
+    out_dir = ROOT / ".matrix"
+    out_dir.mkdir(exist_ok=True)
+    failed = 0
+    for case in board_matrix_cases(boards, addons, MATRIX_RULES):
+        path = out_dir / f"{case.name}.yaml"
+        path.write_text(case.text, encoding="utf-8")
+        proc = subprocess.run([esphome, "config", path.name], cwd=out_dir, capture_output=True, text=True)
+        d = Directives(case.expect, [case.error] if case.error else [], [], [])
+        msgs = evaluate(d, proc.returncode, proc.stdout + proc.stderr)
+        print(f"{'FAIL' if msgs else 'PASS'} matrix {case.name} ({case.expect})")
+        for m in msgs:
+            print(f"    {m}")
+        if msgs:
+            tail = (proc.stdout + proc.stderr).strip().splitlines()[-10:]
+            print("    esphome output (tail):\n      " + "\n      ".join(tail))
+        failed += bool(msgs)
+    return failed
+
+
 def matrix_gaps(readme_text: str, package_paths: list[str]) -> list[str]:
     return [p for p in package_paths if f"`{p}`" not in readme_text]
 
@@ -112,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--esphome", default="esphome", help="esphome executable")
     ap.add_argument("--remote-ref", help="git ref for tests/remote (must be pushed)")
     ap.add_argument("--only", help="glob on test file names")
+    ap.add_argument("--board-matrix", action="store_true", help="also validate every board x add-on pair")
     args = ap.parse_args(argv)
     if "/" in args.esphome:  # cases run with cwd = test dir
         args.esphome = str(Path(args.esphome).resolve())
@@ -124,6 +196,9 @@ def main(argv: list[str] | None = None) -> int:
         for m in msgs:
             print(f"    {m}")
         failed += bool(msgs)
+
+    if args.board_matrix:
+        failed += _run_matrix(args.esphome)
 
     packages = [str(p.relative_to(ROOT)) for d in PACKAGE_DIRS for p in sorted((ROOT / d).glob("*.yaml"))]
     gaps = matrix_gaps((ROOT / "README.md").read_text(encoding="utf-8"), packages)

@@ -31,9 +31,11 @@ Complete device configs: [`examples/`](examples/).
 
 ### How the packages fit together
 
-- **One board package** (`boards/`): the MCU plus pin substitutions `xiao_d0` …
-  `xiao_d10` (S3 Plus: up to `xiao_d19`). Add-ons only use these, so every add-on
-  works on every board.
+- **Exactly one board package** (`boards/`): the MCU plus pin substitutions `xiao_d0` …
+  `xiao_d10` (S3 Plus: up to `xiao_d19`). Add-ons only use these, so they work on
+  every v1 board — except the ePaper EE0x board and the W5500 adapter, which need the
+  S3 Plus back pads. ESPHome does not notice a second board package: the later one
+  silently wins, so import only one.
 - **At most one carrier** (the board the XIAO plugs into: Expansion Base, LED Driver,
   COB LED Driver, RS485, ePaper boards). A carrier owns the I2C/SPI bus that is wired
   on it (`xiao_i2c`, `xiao_spi`).
@@ -42,7 +44,9 @@ Complete device configs: [`examples/`](examples/).
   `buses/spi.yaml` once.
 - **Toggles and modes** are vars: `<prefix>_<part>_enabled: "false"` switches a part
   off; enum vars (`antenna`, `leddrv_grove_mode`, `cobdrv_grove_mode`) pick a variant
-  and reject unknown values.
+  and reject unknown values. A value passed with `vars:` applies inside that package
+  only; if your own config also reads it (`${expbase_rtc_enabled}`), set it under
+  top-level `substitutions:` instead — that works for the package too.
 - **Customise** with `!extend <id>` — e.g. OLED content, LED effects, bus frequency.
   Every id and var is listed in [`ID-REGISTER.md`](ID-REGISTER.md).
 - Pin conflicts (e.g. Relay and the Expansion Base button both on D1) are reported by
@@ -89,6 +93,8 @@ that are not listed there.
 | XIAO STM32C5 | out | – | – | no ESPHome platform |
 
 ### Add-ons (22)
+
+Add-ons work on every v1 board unless the notes say otherwise.
 
 | Product | Scope | Package | Type | Status | Notes |
 |---|---|---|---|---|---|

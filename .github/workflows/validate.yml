@@ -16,7 +16,7 @@ jobs:
       - name: Harness unit tests
         run: python3 -m unittest scripts/test_validate.py -v
       - name: Validate packages
-        run: python3 scripts/validate.py --remote-ref ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/validate.py --board-matrix --remote-ref ${{ github.event.pull_request.head.sha || github.sha }}
 
   compile:
     needs: validate

@@ -16,6 +16,8 @@
 #   cobdrv_grove_mode  i2c | none (default i2c)
 # Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
 # Pin map: D0/D1 on/off · D2/D3/D8/D9 PWM · D4/D5 Grove I2C
+# On the C3, D0/D8/D9 are strapping pins (ESPHome warns): if a C3 does not boot on
+#   this board, disconnect the LED load on D8/D9 and report it.
 #
 # Import:
 #   packages:

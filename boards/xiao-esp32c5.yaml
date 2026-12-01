@@ -7,6 +7,8 @@
 # Required buses: none
 # Exported ids: none
 # Vars: none
+# Strapping pins on the header: D3 (GPIO7). Avoid loads that hold it at reset;
+#   ESPHome warns about it.
 # Board pins (no entity in v1): user LED GPIO27, BOOT GPIO28,
 #   battery voltage ADC GPIO6 (measurement enabled by GPIO26).
 #

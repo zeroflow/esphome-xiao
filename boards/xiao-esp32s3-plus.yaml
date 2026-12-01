@@ -8,6 +8,8 @@
 # Required buses: none
 # Exported ids: none
 # Vars: none
+# Strapping pins on the header: D2 (GPIO3). Avoid loads that hold it at reset;
+#   ESPHome warns about it.
 # User LED: GPIO21, active-low. Battery ADC: GPIO10 (= D16).
 #
 # Pin substitutions are raw GPIO numbers: ESPHome has no pin names for this board

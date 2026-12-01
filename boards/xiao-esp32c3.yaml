@@ -8,6 +8,9 @@
 # Required buses: none
 # Exported ids: none (the C3 has no user LED; the charge LED is hard-wired)
 # Vars: none
+# Strapping pins on the header: D0 (GPIO2), D8 (GPIO8), D9 (GPIO9). Add-ons that pull
+#   them at reset can stop the C3 from booting (D9 low = download mode); ESPHome
+#   warns about them.
 #
 # Pin substitutions (silkscreen name -> ESPHome pin name):
 #   xiao_d0..xiao_d10 -> D0..D10   (D0=GPIO2 … D5=GPIO7, D6=GPIO21, D7=GPIO20,

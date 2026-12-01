@@ -203,16 +203,14 @@ Pin sources: `docs/research/2026-12-01-xiao-catalog.md`.
 
 ## 10. Support matrix (README.md, also internal tracking)
 
-One table, one row per package:
-
-| Package | Type | Boards | Vars / modes | Status | Notes |
-|---|---|---|---|---|---|
-| `addons/expansion-base.yaml` | carrier | C3 C5 C6 S3 | `expbase_{oled,rtc,buzzer,button}_enabled` | 🟢 hw-tested (C6) | servo pin unverified |
+Tables follow the Seeed catalog (dev boards / add-ons / gadgets / not listed /
+buses), one row per product: Product, Scope, Package, (Type), Status, Notes.
 
 Status levels (ascending): ⚪ planned · 🟡 config-valid (`esphome config` in CI) ·
-🟠 compiles · 🟢 hw-tested on <board>. "Boards" lists boards where the example
-reached at least 🟡. Kept by hand; `validate.sh` fails if a package under
-`boards/`, `addons/` or `buses/` is missing from the table.
+🟠 compiles · 🟢 hw-tested on <board>. Add-ons are tested on every v1 board, so
+there is no per-board column; board restrictions (EE0x, W5500: S3 Plus only) are
+in Notes. Kept by hand; `scripts/validate.py` fails if a package under `boards/`,
+`addons/` or `buses/` is missing from the README.
 
 ## 11. Release criteria and hardware
 
