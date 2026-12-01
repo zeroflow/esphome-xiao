@@ -84,6 +84,11 @@ MATRIX_RULES: dict[str, dict] = {
     "addons/io-expander.yaml": {"needs": ["buses/i2c.yaml"]},
     "addons/can-bus.yaml": {"needs": ["buses/spi.yaml"]},
     "addons/wio-sx1262.yaml": {"needs": ["buses/spi.yaml"]},
+    "addons/wio-sx1262-b2b.yaml": {
+        "needs": ["buses/spi.yaml"],
+        "only": ["boards/xiao-esp32s3-plus.yaml"],
+        "error": "Cannot resolve pin name '${xiao_d1",
+    },
     "addons/epaper-ee0x.yaml": {
         "only": ["boards/xiao-esp32s3-plus.yaml"],
         "error": "Cannot resolve pin name '${xiao_d11}'",

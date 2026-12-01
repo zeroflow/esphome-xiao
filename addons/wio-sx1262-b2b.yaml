@@ -1,0 +1,58 @@
+# addons/wio-sx1262-b2b.yaml
+#
+# Seeed Studio Wio-SX1262 for XIAO, B2B kit (LoRa on the B2B connector) — XIAO ESP32-S3 Plus only.
+# For the edge-pin module use addons/wio-sx1262.yaml instead — same ids, never import both.
+#
+# Configures: the SX1262 radio (TCXO 1.8 V on DIO3, DIO2 drives the RF switch) and its
+#   RF_SW1 line.
+# Bus: USES xiao_spi — import buses/spi.yaml. Without a bus ESPHome reports
+#   "Component sx126x requires component spi".
+# Exported ids:
+#   sx1262_radio   sx126x, LoRa — tune it via `sx126x: - id: !extend sx1262_radio`
+#   sx1262_rf_sw1  switch (internal), RF_SW1 held high from boot
+# Vars:
+#   sx1262_frequency  default "868MHz" (EU868); e.g. "915MHz" for US915
+# Not configured: the kit's user button (GPIO21, shared with the XIAO user LED) and green
+#   LED (GPIO48) — no pin substitution exists for them.
+# Hardware notes (not verified on hardware yet):
+#   - RF_SW1 is held high statically. Meshtastic toggles it per RX/TX; ESPHome's sx126x has
+#     no RX-enable pin.
+#   - Do not populate the kit's 1x7 headers on an S3: they short GPIO1-5 to GPIO38-42
+#     (inferred from Seeed's schematic).
+# Boards: S3 Plus only (B2B pads D11..D15) — on other boards ESPHome reports an unknown
+#   ${xiao_d1x} substitution.
+# Pin map: D11 RF_SW1 · D12 DIO1 · D13 BUSY · D14 NSS · D15 RST · D8 SCK · D9 MISO · D10 MOSI
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.1.0
+#       files:
+#         - boards/xiao-esp32s3-plus.yaml
+#         - buses/spi.yaml
+#         - addons/wio-sx1262-b2b.yaml
+
+substitutions:
+  sx1262_frequency: 868MHz
+
+sx126x:
+  - id: sx1262_radio
+    spi_id: xiao_spi
+    cs_pin: ${xiao_d14}
+    dio1_pin: ${xiao_d12}
+    rst_pin: ${xiao_d15}
+    busy_pin: ${xiao_d13}
+    hw_version: sx1262
+    rf_switch: true
+    tcxo_voltage: 1_8V
+    modulation: LORA
+    frequency: ${sx1262_frequency}
+
+switch:
+  - platform: gpio
+    id: sx1262_rf_sw1
+    pin: ${xiao_d11}
+    restore_mode: ALWAYS_ON
+    internal: true
+

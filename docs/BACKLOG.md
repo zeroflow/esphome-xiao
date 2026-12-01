@@ -11,7 +11,8 @@ Open work after v1, roughly by priority. Status per product lives in the README 
 - **S3 Sense microphone** — the camera is hw-tested; the mic part (`s3sense_mic`) is not.
   Observation: free heap 203 KB vs. 222 KB on the previous hand-written firmware (same camera settings).
 - **v1.1 add-ons (compile-only):** Round Display (touch INT polarity, colour inversion, battery divider gating, backlight via
-  KE switch), CAN Bus (16 MHz bit timing on a real bus), mmWave (shipped baud rate 256000 vs. 9600).
+  KE switch), CAN Bus (16 MHz bit timing on a real bus), mmWave (shipped baud rate 256000 vs. 9600),
+  Wio-SX1262 (RF_SW1 static high vs. RX/TX toggling, edge-module button polarity).
 
 ## S3 family
 Seeed's line-up is a hierarchy: **S3** (castellations only) → **S3 Plus** (adds the back pads D11–D19 and the
@@ -29,7 +30,7 @@ current Sense base boards look like Plus boards).
   released, switch `boards/xiao-esp32c5.yaml` and `boards/xiao-esp32s3-plus.yaml` to silkscreen names.
 
 ## After v1.1
-- Once hardware is around: Wio-SX1262 (RF_SW1 handling), XIAOML/IMU kit (I2C pins unconfirmed).
+- XIAOML/IMU kit: I2C pins unconfirmed (no schematic) — needs hardware or a schematic.
 - Grove Base: no package — passive board, `buses/i2c.yaml` / `buses/uart.yaml` cover it (decided 2026-12-01).
 
 ## Other

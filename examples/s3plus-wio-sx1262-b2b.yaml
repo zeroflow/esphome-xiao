@@ -1,0 +1,31 @@
+# XIAO ESP32-S3 Plus with the Wio-SX1262 B2B kit: logs received LoRa packets (EU868).
+esphome:
+  name: xiao-s3plus-wio-sx1262
+
+packages:
+  xiao:
+    url: https://github.com/zeroflow/esphome-xiao
+    ref: v1.1.0
+    files:
+      - boards/xiao-esp32s3-plus.yaml
+      - buses/spi.yaml
+      - addons/wio-sx1262-b2b.yaml
+
+sx126x:
+  - id: !extend sx1262_radio
+    on_packet:
+      then:
+        - logger.log:
+            format: "LoRa packet: %u bytes, RSSI %.0f"
+            args: ["x.size()", "rssi"]
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
