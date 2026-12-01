@@ -1,0 +1,4 @@
+docs/superpowers/plans/
+.esphome/
+secrets.yaml
+__pycache__/
