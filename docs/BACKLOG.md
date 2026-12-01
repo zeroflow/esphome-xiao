@@ -37,3 +37,15 @@ current Sense base boards look like Plus boards).
   `expbase_oled`, `aqi_strip` → `leddrv_strip`/`leddrv_grove_strip`, …).
 - Two board packages imported together are not detected — by design: two boards cannot be combined physically, so no guard (decided 2026-12-01; a guard via marker substitutions would work without a runtime component).
 - Phase 2: gadgets / kits under `kits/`.
+
+## Grove sensors (decided 2026-12-01, scheduled for later)
+- **No sensor packages.** Sensors go into a few themed `examples/` (about 5–6: air quality, climate/temperature,
+  garden/soil analog, presence/motion, scale). Each example is a full device config, like the existing ones.
+- An example earns its place through what it documents in comments: Grove addresses that differ from the
+  ESPHome default (e.g. SHT35, BME280 — verify per module), compensation between sensors (SGP4x ← temp/hum,
+  SCD4x ← pressure, SEN5x temperature offset), Grove port → pin and ADC setup for analog modules (watch for
+  5 V modules on the 3.3 V ADC).
+- Air-quality example built around SHT41 + SEN55 (from wifi-airquality). wifi-airquality keeps its own sensor
+  packages; only its board/add-on parts migrate.
+- README gets one row per covered sensor, pointing to its example.
+- Catalog with ESPHome mapping (first pass): `docs/research/2026-12-01-grove-sensors.md`.
