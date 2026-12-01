@@ -1,0 +1,14 @@
+# expect: valid
+# assert-present: id: xiao_i2c
+# assert-present: id: xiao_spi
+# assert-present: id: xiao_uart
+# assert-present: sda: 22
+# assert-present: baud_rate: 115200
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  i2c: !include ../../buses/i2c.yaml
+  spi: !include ../../buses/spi.yaml
+  uart: !include ../../buses/uart.yaml

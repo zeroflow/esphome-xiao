@@ -1,0 +1,13 @@
+# buses/spi.yaml
+#
+# XIAO SPI bus on D8 (SCK) / D9 (MISO) / D10 (MOSI).
+#
+# Import exactly once, and only when no carrier board owns the bus.
+# Exported ids: xiao_spi
+# Requires: a board package (pin substitutions)
+
+spi:
+  - id: xiao_spi
+    clk_pin: ${xiao_d8}
+    miso_pin: ${xiao_d9}
+    mosi_pin: ${xiao_d10}

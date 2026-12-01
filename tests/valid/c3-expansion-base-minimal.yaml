@@ -1,0 +1,17 @@
+# expect: valid
+# assert-present: id: xiao_i2c
+# assert-absent: ssd1306_i2c
+# assert-absent: rtttl
+# assert-absent: User Button
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+    vars:
+      expbase_oled_enabled: "false"
+      expbase_rtc_enabled: "false"
+      expbase_buzzer_enabled: "false"
+      expbase_button_enabled: "false"

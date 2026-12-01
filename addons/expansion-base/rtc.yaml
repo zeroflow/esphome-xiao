@@ -1,0 +1,18 @@
+# Part of addons/expansion-base.yaml — PCF8563 RTC, set from SNTP when online.
+esphome:
+  on_boot:
+    priority: 600
+    then:
+      - pcf8563.read_time: expbase_rtc
+
+time:
+  - platform: pcf8563
+    id: expbase_rtc
+    address: 0x51
+    i2c_id: xiao_i2c
+    update_interval: never
+  - platform: sntp
+    id: expbase_sntp
+    on_time_sync:
+      then:
+        - pcf8563.write_time: expbase_rtc

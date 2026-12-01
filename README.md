@@ -70,7 +70,7 @@ that are not listed there.
 | L76K GNSS Module | v1 | `addons/l76k-gps.yaml` | stackable | ⚪ | own UART D6/D7, `gps` |
 | LED Driver Board | v1 | `addons/led-driver.yaml` | carrier | ⚪ | hw on hand; `leddrv_grove_mode` i2c / neopixel / none |
 | 24GHz mmWave Human Static Presence Module | later | – | stackable | – | `ld2410`; wiki D2/D3 vs. Seeed YAML D6/D7 — verify |
-| Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | ⚪ | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
+| Expansion Base | v1 | `addons/expansion-base.yaml` | carrier | 🟡 | hw on hand; OLED, RTC, buzzer, button; SD not in v1 |
 | CAN Bus Breakout Board | later | – | stackable | – | `mcp2515`, CS D7; INT pin unverified |
 | Grove Base | later | – | carrier | – | pin map only as image — verify |
 | Round Display | later | – | carrier | – | GC9A01 + touch (chip unclear) + RTC; pins unverified |
@@ -129,9 +129,9 @@ that are not listed there.
 
 | Package | Status | Notes |
 |---|---|---|
-| `buses/i2c.yaml` | ⚪ | `xiao_i2c`, only without a bus-owning carrier |
-| `buses/spi.yaml` | ⚪ | `xiao_spi` |
-| `buses/uart.yaml` | ⚪ | `xiao_uart` |
+| `buses/i2c.yaml` | 🟡 | `xiao_i2c`, only without a bus-owning carrier |
+| `buses/spi.yaml` | 🟡 | `xiao_spi` |
+| `buses/uart.yaml` | 🟡 | `xiao_uart` |
 
 ## License
 

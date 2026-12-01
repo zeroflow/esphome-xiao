@@ -1,0 +1,60 @@
+# addons/expansion-base.yaml
+#
+# Seeed Studio Expansion Base for XIAO — carrier board.
+#
+# Configures: the onboard parts — 0.96" SSD1306 OLED, PCF8563 RTC (+ SNTP write-back),
+#   passive buzzer, user button — and owns the I2C bus they sit on.
+# Bus: OWNS xiao_i2c (includes buses/i2c.yaml) — do not import buses/i2c.yaml as well.
+#   Grove I2C sensors on the base use i2c_id: xiao_i2c.
+# Exported ids:
+#   xiao_i2c            i2c bus, D4/D5
+#   expbase_font        font (Roboto 14)                       [oled]
+#   expbase_oled        display ssd1306_i2c 128x64 @0x3C       [oled] no default content
+#   expbase_rtc         time pcf8563 @0x51, read at boot       [rtc]
+#   expbase_sntp        time sntp, writes expbase_rtc on sync  [rtc] (needs wifi/ethernet)
+#   expbase_buzzer_out  output ledc on D3                      [buzzer]
+#   expbase_buzzer      rtttl                                  [buzzer]
+#   expbase_button      binary_sensor "User Button" on D1      [button]
+# Vars (all "true" | "false", default "true"):
+#   expbase_oled_enabled, expbase_rtc_enabled, expbase_buzzer_enabled,
+#   expbase_button_enabled
+# Not in v1: microSD (CS D2, SPI D8..D10), servo header.
+# Boards: C3, C5, C6, S3, S3 Sense, S3 Plus.
+# Pin map: D1 button · D3 buzzer · D4 SDA · D5 SCL
+#
+# Show something on the OLED:
+#   display:
+#     - id: !extend expbase_oled
+#       lambda: |-
+#         it.strftime(0, 0, id(expbase_font), "%H:%M", id(expbase_rtc).now());
+#
+# Import:
+#   packages:
+#     xiao:
+#       url: https://github.com/zeroflow/esphome-xiao
+#       ref: v1.0.0
+#       files:
+#         - boards/xiao-esp32c6.yaml
+#         - path: addons/expansion-base.yaml
+#           vars: { expbase_buzzer_enabled: "false" }
+
+substitutions:
+  expbase_oled_enabled: "true"
+  expbase_rtc_enabled: "true"
+  expbase_buzzer_enabled: "true"
+  expbase_button_enabled: "true"
+
+packages:
+  expbase_i2c: !include ../buses/i2c.yaml
+  expbase_oled: !include
+    file: expansion-base/oled.yaml
+    condition: ${expbase_oled_enabled}
+  expbase_rtc: !include
+    file: expansion-base/rtc.yaml
+    condition: ${expbase_rtc_enabled}
+  expbase_buzzer: !include
+    file: expansion-base/buzzer.yaml
+    condition: ${expbase_buzzer_enabled}
+  expbase_button: !include
+    file: expansion-base/button.yaml
+    condition: ${expbase_button_enabled}

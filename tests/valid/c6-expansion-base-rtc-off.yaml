@@ -1,0 +1,13 @@
+# expect: valid
+# assert-absent: pcf8563
+# assert-absent: sntp
+# assert-present: platform: ssd1306_i2c
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+    vars:
+      expbase_rtc_enabled: "false"

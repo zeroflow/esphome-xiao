@@ -1,0 +1,17 @@
+# buses/uart.yaml
+#
+# XIAO UART on D6 (TX) / D7 (RX), e.g. for a free Grove UART port.
+# Add-ons with a UART device (GPS, RS485) declare their own UART instead.
+#
+# Exported ids: xiao_uart
+# Vars: xiao_uart_baud_rate (default "115200")
+# Requires: a board package (pin substitutions)
+
+substitutions:
+  xiao_uart_baud_rate: "115200"
+
+uart:
+  - id: xiao_uart
+    tx_pin: ${xiao_d6}
+    rx_pin: ${xiao_d7}
+    baud_rate: ${xiao_uart_baud_rate}

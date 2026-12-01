@@ -1,0 +1,11 @@
+# expect: valid
+# assert-present: sda: 23
+# assert-present: number: 7
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c5.yaml
+  expbase: !include
+    file: ../../addons/expansion-base.yaml
+  net: !include ../common/wifi.yaml
