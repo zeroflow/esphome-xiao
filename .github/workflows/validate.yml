@@ -1,0 +1,19 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.11.1
+      - name: Harness unit tests
+        run: python3 -m unittest scripts/test_validate.py -v
+      - name: Validate packages
+        run: python3 scripts/validate.py --remote-ref ${{ github.sha }}
