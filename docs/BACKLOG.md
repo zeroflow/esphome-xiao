@@ -56,13 +56,13 @@ the B2B connector; product photos show a `D12` pad, so current Sense base boards
   `neopixel` mode is hw-tested.
 - **S3 Sense microphone** — the camera is hw-tested; the mic part (`s3sense_mic`) is not.
   Observation: free heap 203 KB vs. 222 KB on the previous hand-written firmware (same camera settings).
-- **v1.1 add-ons (compile-only):** Round Display (touch INT polarity, colour inversion, battery divider gating, backlight via
+- **v1.1 add-ons (compile-only; no hardware on hand, v1.1.0 ships without these checks — decided 2027-01-01):** Round Display (touch INT polarity, colour inversion, battery divider gating, backlight via
   KE switch), CAN Bus (16 MHz bit timing on a real bus), mmWave (shipped baud rate 256000 vs. 9600),
   Wio-SX1262 (RF_SW1 static high vs. RX/TX toggling, edge-module button polarity).
 
 ## Release (maintainer)
-- **v1.1.0** — headers and examples of the v1.1 add-ons already use `ref: v1.1.0`; the tag does not exist
-  yet, so those imports fail for users until the release.
+- **v1.1.0** — prepared: every import uses `ref: v1.1.0`, notes in `docs/releases/v1.1.0.md`. Open: merge the PR to
+  `main`, tag `v1.1.0`, publish the GitHub release. Imports fail for users until the tag exists.
 
 ## Other repos
 - wifi-airquality migrates to esphome-xiao after v1.0.0 (id renames: `bus_a` → `xiao_i2c`, `oled` →

@@ -4,7 +4,7 @@ Composable [ESPHome](https://esphome.io) packages for Seeed Studio XIAO boards
 and add-ons: pick a board, pick a carrier or modules, set a few vars.
 
 > Community project, not affiliated with Seeed Studio.
-> Status: **v1.0.0** — the matrix below is also the progress tracker.
+> Status: **v1.1.0** — the matrix below is also the progress tracker.
 > Current rules: [`openspec/specs/`](openspec/specs/). Design history: [`docs/superpowers/specs/`](docs/superpowers/specs/).
 
 ## Usage
@@ -19,7 +19,7 @@ esphome:
 packages:
   xiao:
     url: https://github.com/zeroflow/esphome-xiao
-    ref: v1.0.0
+    ref: v1.1.0
     files:
       - path: boards/xiao-esp32c6.yaml
         vars: { antenna: external }
@@ -34,12 +34,12 @@ Complete device configs: [`examples/`](examples/). Open work: [`docs/BACKLOG.md`
 - **Exactly one board package** (`boards/`): the MCU plus pin substitutions `xiao_d0` …
   `xiao_d10` (S3 Plus: up to `xiao_d19`). Add-ons only use these, so they work on
   every v1 board — except the ePaper EE0x board and the W5500 adapter, which need the
-  S3 Plus back pads. ESPHome does not notice a second board package: the later one
+  S3 Plus back pads, and the Wio-SX1262 B2B kit, which needs the B2B connector of the S3 family. ESPHome does not notice a second board package: the later one
   silently wins, so import only one.
 - **At most one carrier** (the board the XIAO plugs into: Expansion Base, LED Driver,
-  COB LED Driver, RS485, ePaper boards). A carrier owns the I2C/SPI bus that is wired
+  COB LED Driver, RS485, Round Display, ePaper boards). A carrier owns the I2C/SPI bus that is wired
   on it (`xiao_i2c`, `xiao_spi`).
-- **Any number of stackable modules** (IO Expander, Relay, RGB Matrix, GPS). They use
+- **Any number of stackable modules** (IO Expander, Relay, RGB Matrix, GPS, CAN Bus, mmWave, Wio-SX1262). They use
   the bus but never declare it. Without a bus-owning carrier, add `buses/i2c.yaml` or
   `buses/spi.yaml` once.
 - **Toggles and modes** are vars: `<prefix>_<part>_enabled: "false"` switches a part

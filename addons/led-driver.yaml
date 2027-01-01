@@ -28,7 +28,7 @@
 #   packages:
 #     xiao:
 #       url: https://github.com/zeroflow/esphome-xiao
-#       ref: v1.0.0
+#       ref: v1.1.0
 #       files:
 #         - boards/xiao-esp32c3.yaml
 #         - path: addons/led-driver.yaml
