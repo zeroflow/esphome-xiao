@@ -1,0 +1,21 @@
+schema: spec-driven
+
+context: |
+  - Write all artifacts in English. This repo is public: no private data, hostnames or credentials in artifacts.
+  - ESPHome's YAML features are fixed upstream. Use only existing tags and existing packages/substitutions behavior.
+  - Pins and other hardware facts need a source: schematic, Seeed wiki, or a check on hardware. Do not implement unverified pins.
+  - Seeed-Studio/xiao-esphome-projects is GPL-3.0 and this repo is MIT: take facts such as pins from it, never YAML.
+  - Claude cannot run hardware tests. They are maintainer checkpoints.
+  - Branches: main <- PR <- claude/main <- claude/feature-*. Merges to main and release tags are the maintainer's decision.
+  - openspec/specs/ is the current reference. docs/superpowers/specs/ is design history; where they disagree, the specs apply.
+  - Open work and its order are in docs/BACKLOG.md.
+
+rules:
+  proposal:
+    - Name the affected boards and add-ons, and the pin source for new hardware.
+    - An add-on that only follows the existing rules changes no requirement. Set skip_specs in that case instead of inventing one.
+  specs:
+    - Describe rules and behavior. Pin tables stay in package headers, ids in ID-REGISTER.md, product status in the README.
+  tasks:
+    - A new or changed package includes its tests (defaults, toggles off, every variant, expected failures), matrix rule, example in the compile CI, README row and ID-REGISTER.md entries in the same task group.
+    - List hardware checks under "Workflow follow-up", so that they do not block the archive, and add them to docs/BACKLOG.md.
