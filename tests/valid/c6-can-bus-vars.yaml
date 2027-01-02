@@ -1,0 +1,15 @@
+# expect: valid
+# assert-present: bit_rate: 125KBPS
+# assert-present: can_id: 801
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  spi: !include ../../buses/spi.yaml
+  can: !include
+    file: ../../addons/can-bus.yaml
+    vars:
+      canbus_bit_rate: 125KBPS
+      canbus_can_id: "0x321"
+  net: !include ../common/wifi.yaml

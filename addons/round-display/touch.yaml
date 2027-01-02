@@ -1,0 +1,7 @@
+# Part of addons/round-display.yaml — CHSC6X touch controller (INT D7, no reset pin).
+touchscreen:
+  - platform: chsc6x
+    id: rounddisp_touch
+    i2c_id: xiao_i2c
+    display: rounddisp_display
+    interrupt_pin: ${xiao_d7}

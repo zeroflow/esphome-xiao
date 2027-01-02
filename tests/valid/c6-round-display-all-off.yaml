@@ -1,0 +1,19 @@
+# expect: valid
+# assert-present: model: GC9A01A
+# assert-present: Display Backlight
+# assert-absent: chsc6x
+# assert-absent: bm8563
+# assert-absent: sntp
+# assert-absent: Battery Voltage
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  rounddisp: !include
+    file: ../../addons/round-display.yaml
+    vars:
+      rounddisp_touch_enabled: "false"
+      rounddisp_rtc_enabled: "false"
+      rounddisp_battery_enabled: "false"
+  net: !include ../common/wifi.yaml

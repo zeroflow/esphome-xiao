@@ -1,0 +1,14 @@
+# Part of addons/round-display.yaml — battery voltage through the 470k/470k divider on A0
+# (reads half the cell voltage, hence ×2). Needs the KE switch on.
+sensor:
+  - platform: adc
+    id: rounddisp_battery
+    name: "Battery Voltage"
+    pin: ${xiao_a0}
+    attenuation: 12db
+    update_interval: 60s
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 2
+    filters:
+      - multiply: 2.0

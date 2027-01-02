@@ -89,6 +89,19 @@ class BoardMatrixTest(unittest.TestCase):
         self.assertIn("../buses/i2c.yaml", b.text)
         self.assertNotIn("wifi:", b.text)
 
+    def test_board_errors_override_supported_board(self) -> None:
+        rules = {
+            "addons/x.yaml": {
+                "only": ["boards/a.yaml", "boards/b.yaml"],
+                "error": "unknown pin",
+                "board_errors": {"boards/b.yaml": "multiple places"},
+            }
+        }
+        a, b, c = board_matrix_cases(["boards/a.yaml", "boards/b.yaml", "boards/c.yaml"], ["addons/x.yaml"], rules)
+        self.assertEqual((a.expect, a.error), ("valid", ""))
+        self.assertEqual((b.expect, b.error), ("invalid", "multiple places"))
+        self.assertEqual((c.expect, c.error), ("invalid", "unknown pin"))
+
     def test_wifi_by_default(self) -> None:
         (c,) = board_matrix_cases(["boards/a.yaml"], ["addons/x.yaml"], {})
         self.assertIn("wifi:", c.text)

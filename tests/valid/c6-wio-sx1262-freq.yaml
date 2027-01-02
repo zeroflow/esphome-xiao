@@ -1,0 +1,13 @@
+# expect: valid
+# assert-present: frequency: 915000000
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  spi: !include ../../buses/spi.yaml
+  lora: !include
+    file: ../../addons/wio-sx1262.yaml
+    vars:
+      sx1262_frequency: 915MHz
+  net: !include ../common/wifi.yaml

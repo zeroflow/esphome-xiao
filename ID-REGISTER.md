@@ -11,6 +11,7 @@ be unique across packages (design §6).
 | `xiao_d0` … `xiao_d10` | substitution | `boards/*.yaml` | header pins; silkscreen name or raw GPIO (C5, S3 Plus) |
 | `xiao_a0` … | substitution | `boards/*.yaml` | ADC pins the board's silkscreen labels (C3: a0–a3, C6: a0–a2, S3 / S3 Plus: a0–a5, a8–a10, C5: a0) |
 | `xiao_d11` … `xiao_d19` | substitution | `boards/xiao-esp32s3-plus.yaml` | S3 Plus back pads only |
+| `xiao_b2b_38` … `xiao_b2b_42` | substitution | `boards/xiao-esp32s3.yaml`, `boards/xiao-esp32s3-plus.yaml` (S3 Sense inherits) | GPIO38–42 on the B2B connector |
 
 ## Ids and vars
 
@@ -25,8 +26,8 @@ be unique across packages (design §6).
 | `s3sense_sccb` | id (i2c) | `boards/xiao-esp32s3-sense/camera.yaml` | camera control bus GPIO40/39; own I2C devices need `i2c_id: xiao_i2c` |
 | `s3sense_i2s` | id (i2s_audio) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM clock GPIO42 |
 | `s3sense_mic` | id (microphone) | `boards/xiao-esp32s3-sense/mic.yaml` | PDM data GPIO41 |
-| `xiao_i2c` | id (i2c) | `buses/i2c.yaml` | D4/D5; included by bus-owning carriers |
-| `xiao_spi` | id (spi) | `buses/spi.yaml` | D8/D9/D10 |
+| `xiao_i2c` | id (i2c) | `buses/i2c.yaml` | D4/D5; included by bus-owning carriers (Expansion Base, LED Driver, COB LED Driver, Round Display) |
+| `xiao_spi` | id (spi) | `buses/spi.yaml` | D8/D9/D10; included by the Round Display |
 | `xiao_uart` | id (uart) | `buses/uart.yaml` | D6/D7 |
 | `xiao_uart_baud_rate` | substitution (var) | `buses/uart.yaml` | default `"115200"` |
 | `expbase_oled_enabled` / `_rtc_` / `_buzzer_` / `_button_` | substitution (var) | `addons/expansion-base.yaml` | default `"true"` |
@@ -61,3 +62,22 @@ be unique across packages (design §6).
 | `epd_display` | id (display) | same | waveshare_epaper, `update_interval: never` |
 | `xiao_spi` (ePaper) | id (spi) | same | declared by the ePaper carriers without MISO |
 | `w5500_eth` | id (ethernet) | `addons/w5500.yaml` | S3 Plus only |
+| `rounddisp_touch_enabled` / `_rtc_` / `_battery_` | substitution (var) | `addons/round-display.yaml` | default `"true"` |
+| `rounddisp_display` | id (display) | `addons/round-display.yaml` | mipi_spi GC9A01A, CS D1, DC D3, no default content |
+| `rounddisp_backlight_out` | id (output ledc) | `addons/round-display.yaml` | D6 |
+| `rounddisp_backlight` | id (light) | `addons/round-display.yaml` | "Display Backlight", RESTORE_DEFAULT_ON |
+| `rounddisp_touch` | id (touchscreen) | `addons/round-display/touch.yaml` | chsc6x 0x2E, INT D7 |
+| `rounddisp_rtc` | id (time) | `addons/round-display/rtc.yaml` | bm8563 0x51, polled every 15min |
+| `rounddisp_sntp` | id (time) | `addons/round-display/rtc.yaml` | needs wifi/ethernet |
+| `rounddisp_battery` | id (sensor) | `addons/round-display/battery.yaml` | "Battery Voltage", A0 ×2 |
+| `canbus_bit_rate` | substitution (var) | `addons/can-bus.yaml` | default `500KBPS` |
+| `canbus_can_id` | substitution (var) | `addons/can-bus.yaml` | default `"0x100"` |
+| `canbus_mcp` | id (canbus) | `addons/can-bus.yaml` | mcp2515, CS D7, 16 MHz, uses `xiao_spi` |
+| `mmwave_presence_enabled` | substitution (var) | `addons/mmwave-24ghz.yaml` | default `"true"` |
+| `mmwave_uart` | id (uart) | `addons/mmwave-24ghz.yaml` | D3 TX / D2 RX, 256000 |
+| `mmwave_radar` | id (ld2410) | `addons/mmwave-24ghz.yaml` | |
+| `mmwave_presence`, `mmwave_moving`, `mmwave_still` | id (binary_sensor) | `addons/mmwave-24ghz/presence.yaml` | "Presence", "Moving Target", "Still Target" |
+| `sx1262_frequency` | substitution (var) | `addons/wio-sx1262.yaml`, `addons/wio-sx1262-b2b.yaml` | default `868.1MHz`; the two packages are mutually exclusive |
+| `sx1262_radio` | id (sx126x) | same | LoRa, TCXO 1.8 V, DIO2 RF switch, uses `xiao_spi` |
+| `sx1262_rf_sw1` | id (switch, internal) | same | RF_SW1 held high = RX (edge D5, B2B GPIO38); switch low around TX |
+| `sx1262_button` | id (binary_sensor) | `addons/wio-sx1262.yaml` | "LoRa Button", D0 (edge module only) |

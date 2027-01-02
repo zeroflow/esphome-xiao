@@ -1,0 +1,9 @@
+# expect: invalid
+# expect-error: Cannot resolve pin name '${xiao_b2b_
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  spi: !include ../../buses/spi.yaml
+  lora: !include ../../addons/wio-sx1262-b2b.yaml

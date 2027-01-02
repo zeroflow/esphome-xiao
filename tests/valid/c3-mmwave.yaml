@@ -1,0 +1,13 @@
+# expect: valid
+# assert-present: id: mmwave_uart
+# assert-present: baud_rate: 256000
+# assert-present: id: mmwave_radar
+# assert-present: Presence
+# assert-present: Moving Target
+# assert-present: Still Target
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c3.yaml
+  mmwave: !include ../../addons/mmwave-24ghz.yaml

@@ -1,0 +1,13 @@
+# expect: valid
+# assert-present: platform: mcp2515
+# assert-present: clock: 16MHZ
+# assert-present: bit_rate: 500KBPS
+# assert-present: spi_id: xiao_spi
+esphome:
+  name: t
+
+packages:
+  board: !include ../../boards/xiao-esp32c6.yaml
+  spi: !include ../../buses/spi.yaml
+  can: !include ../../addons/can-bus.yaml
+  net: !include ../common/wifi.yaml

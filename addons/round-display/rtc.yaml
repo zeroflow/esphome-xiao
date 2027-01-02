@@ -1,0 +1,15 @@
+# Part of addons/round-display.yaml — BM8563 RTC, set from SNTP when online.
+# The RTC is polled instead of read in `on_boot`: a consumer's own `esphome: on_boot`
+# would replace a package's on_boot when merged. Polling runs its first read within
+# about 5 s of setup, so the time is there at boot without Wi-Fi.
+time:
+  - platform: bm8563
+    id: rounddisp_rtc
+    address: 0x51
+    i2c_id: xiao_i2c
+    update_interval: 15min
+  - platform: sntp
+    id: rounddisp_sntp
+    on_time_sync:
+      then:
+        - bm8563.write_time: rounddisp_rtc

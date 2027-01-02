@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install esphome==2026.11.1
+      - run: pip install esphome==2026.12.3
       - name: Harness unit tests
         run: python3 -m unittest scripts/test_validate.py -v
       - name: Validate packages
@@ -36,12 +36,17 @@ jobs:
           - c6-cob-led-driver
           - c3-epaper-v2
           - s3plus-ee0x
+          - c6-round-display
+          - s3-can-bus
+          - c3-mmwave
+          - c6-wio-sx1262
+          - s3-wio-sx1262-b2b
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install esphome==2026.11.1
+      - run: pip install esphome==2026.12.3
       - uses: actions/cache@v4
         with:
           path: |
